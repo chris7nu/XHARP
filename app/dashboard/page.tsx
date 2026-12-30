@@ -713,7 +713,7 @@ async function submitDeposit() {
             </div>
           </section>
          
-) : activeTab === "My Investments" ? (
+ ) : activeTab === "Packages" || activeTab === "Investments" ? (
   <section>
    <h3 style={{
   fontSize: 22,
