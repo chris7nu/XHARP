@@ -1529,7 +1529,7 @@ return (
         style={{
           marginTop: 18,
           padding: "12px 20px",
-          background: "#facc15",
+          background: "#D4AF37",
           color: "#172554",
           border: "none",
           borderRadius: 9,
@@ -1719,11 +1719,10 @@ return (
   zIndex: 1000,
 }}>
   {[
-    { label: "HOME", tab: "Overview", icon: "🏠", color: "#2563eb" },
-    { label: "PACKAGES", tab: "My Investments", icon: "🛍️", color: "#7c3aed" },
-    { label: "REFERRAL", tab: "Referrals", icon: "👥", color: "#0d9488" },
-    { label: "WALLET", tab: "Wallet", icon: "💰", color: "#d97706" },
-  ].map((item) => {
+     { label: "PACKAGES", tab: "Packages", icon: "📦", color: "#D4AF37" },
+     { label: "INVESTMENTS", tab: "Investments", icon: "📈", color: "#10B981" },
+     { label: "REFERRALS", tab: "Referrals", icon: "👥", color: "#C084FC" },
+     { label: "WALLET", tab: "Wallet", icon: "💰", color: "#D4AF37" },
     const active = activeTab === item.tab;
 
     return (
@@ -1735,9 +1734,10 @@ return (
           borderRadius: 17,
           padding: "10px 2px",
           background: active
-            ? `linear-gradient(145deg, ${item.color}, #123b91)`
-            : "linear-gradient(145deg, #ffffff, #e9eef7)",
-          color: active ? "white" : "#475569",
+             background: active
+           ? `linear-gradient(145deg, ${item.color}, #123d2b)`
+           : "linear-gradient(145deg, #263b30, #101b15)",
+           color: active ? "#ffffff" : "#d6c28a",
           boxShadow: active
             ? `0 5px 12px ${item.color}66, inset 0 2px 3px rgba(255,255,255,0.35)`
             : "0 3px 6px rgba(15,23,42,0.10), inset 0 2px 3px white",
@@ -1768,7 +1768,7 @@ return (
             width: 17,
             height: 3,
             borderRadius: 5,
-            background: "#facc15",
+            background: "#D4AF37",
           }} />
         )}
       </button>
