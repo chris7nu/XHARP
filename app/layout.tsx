@@ -1,20 +1,21 @@
- import type { Metadata } from "next";
+ 
+import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SHOPPA",
-  description: "SHOPPA Customer and Business Portal",
+  title: "XHARP | Investment Platform",
+  description: "XHARP Independent Investment Platform",
   manifest: "/manifest.json",
-  applicationName: "SHOPPA",
+  applicationName: "XHARP",
   appleWebApp: {
     capable: true,
-    title: "SHOPPA",
-    statusBarStyle: "default",
+    title: "XHARP",
+    statusBarStyle: "black-translucent",
   },
   icons: {
-    icon: "/shoppa-icon-192.png",
-    apple: "/shoppa-icon-192.png",
+    icon: "/xharp-icon-192.png",
+    apple: "/xharp-icon-192.png",
   },
 };
 
@@ -28,16 +29,16 @@ export default function RootLayout({
       <body>
         {children}
 
-        <Script id="shoppa-service-worker" strategy="afterInteractive">
+        <Script id="xharp-service-worker" strategy="afterInteractive">
           {`
             if ("serviceWorker" in navigator) {
               window.addEventListener("load", function () {
                 navigator.serviceWorker.register("/sw.js")
                   .then(function (registration) {
-                    console.log("SHOPPA service worker registered:", registration.scope);
+                    console.log("XHARP service worker registered:", registration.scope);
                   })
                   .catch(function (error) {
-                    console.error("SHOPPA service worker registration failed:", error);
+                    console.error("XHARP service worker registration failed:", error);
                   });
               });
             }
