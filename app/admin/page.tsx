@@ -700,13 +700,7 @@ async function togglePackageStatus(pkg: InvestmentPackage) {
                           {investor.phone || "—"}
                         </td>
                         <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
-                          GH₵ {investor.deposit_balance.toFixed(2)}
-                        </td>
-                        <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
-                          GH₵ {investor.promotional_balance.toFixed(2)}
-                        </td>
-                        <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
-                          GH₵ {investor.withdrawable_balance.toFixed(2)}
+                          GH₵ {investor.balance.toFixed(2)}
                         </td>
                         <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
                           {new Date(investor.created_at).toLocaleDateString()}
