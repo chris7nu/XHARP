@@ -1168,10 +1168,11 @@ return (
           </div>
         ))}
       </div>
-        )}
-  </>
+                 )}
+    </>
+  )}
   </section>
- ) : activeTab === "Wallet" ? (
+) : activeTab === "Wallet" ? (
   <section style={{
     background: "white",
     padding: 25,
