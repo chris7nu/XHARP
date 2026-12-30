@@ -6,16 +6,15 @@ import { useRouter } from "next/navigation";
 import { createClient } from "../../utils/supabase/client";
 import PushNotificationSetup from "./PushNotificationSetup";
 
-type Investor = {
+ type Investor = {
   id: string;
   full_name: string;
   email: string | null;
   phone: string | null;
   created_at: string;
-  deposit_balance: number;
-  promotional_balance: number;
-  withdrawable_balance: number;
+  balance: number;
 };
+
 type DepositRequest = {
   id: string;
   user_id: string;
