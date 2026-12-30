@@ -1064,9 +1064,14 @@ return (
     <h3 style={{ fontSize: 22, color: "#172554", marginBottom: 20 }}>
      {activeTab === "Packages" && (
   <>
+    <h3 style={{
+      fontSize: 22,
+      color: "#172554",
+      marginBottom: 20,
+    }}>
       Available Investment Packages
     </h3>
-     </>
+  </>
 )}
    {purchaseMessage && (
   <p style={{
