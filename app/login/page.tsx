@@ -43,6 +43,11 @@ export default function LoginPage() {
 
       const { data: isAdmin, error: adminError } =
         await supabase.rpc("is_xharp_admin");
+      console.log("XHARP ADMIN CHECK:", {
+  userId: user.id,
+  isAdmin,
+  adminError,
+});
 
       if (adminError) {
         setError("Unable to verify account access. Please try again.");
