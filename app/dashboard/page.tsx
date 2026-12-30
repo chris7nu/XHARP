@@ -1718,11 +1718,13 @@ return (
   gap: 8,
   zIndex: 1000,
 }}>
+   <nav>
   {[
-     { label: "PACKAGES", tab: "Packages", icon: "📦", color: "#D4AF37" },
-     { label: "INVESTMENTS", tab: "Investments", icon: "📈", color: "#10B981" },
-     { label: "REFERRALS", tab: "Referrals", icon: "👥", color: "#C084FC" },
-     { label: "WALLET", tab: "Wallet", icon: "💰", color: "#D4AF37" },
+    { label: "PACKAGES", tab: "Packages", icon: "📦", color: "#D4AF37" },
+    { label: "INVESTMENTS", tab: "Investments", icon: "📈", color: "#10B981" },
+    { label: "REFERRALS", tab: "Referrals", icon: "👥", color: "#C084FC" },
+    { label: "WALLET", tab: "Wallet", icon: "💰", color: "#D4AF37" },
+  ].map((item) => {
     const active = activeTab === item.tab;
 
     return (
@@ -1734,13 +1736,12 @@ return (
           borderRadius: 17,
           padding: "10px 2px",
           background: active
-             background: active
-           ? `linear-gradient(145deg, ${item.color}, #123d2b)`
-           : "linear-gradient(145deg, #263b30, #101b15)",
-           color: active ? "#ffffff" : "#d6c28a",
+            ? `linear-gradient(145deg, ${item.color}, #123d2b)`
+            : "linear-gradient(145deg, #263b30, #101b15)",
+          color: active ? "#ffffff" : "#d6c28a",
           boxShadow: active
-            ? `0 5px 12px ${item.color}66, inset 0 2px 3px rgba(255,255,255,0.35)`
-            : "0 3px 6px rgba(15,23,42,0.10), inset 0 2px 3px white",
+            ? `0 6px 14px ${item.color}55, inset 0 2px 4px rgba(255,255,255,0.25), inset 0 -3px 5px rgba(0,0,0,0.35)`
+            : "0 4px 8px rgba(0,0,0,0.4), inset 0 2px 3px rgba(255,255,255,0.08), inset 0 -3px 4px rgba(0,0,0,0.4)",
           cursor: "pointer",
           display: "flex",
           flexDirection: "column",
@@ -1751,25 +1752,19 @@ return (
           transition: "all 0.2s ease",
         }}
       >
-        <span style={{ fontSize: 22 }}>
-          {item.icon}
-        </span>
-
-        <span style={{
-          fontSize: 9,
-          fontWeight: 900,
-          letterSpacing: 0.3,
-        }}>
+        <span style={{ fontSize: 22 }}>{item.icon}</span>
+        <span style={{ fontSize: 9, fontWeight: 900, letterSpacing: 0.3 }}>
           {item.label}
         </span>
-
         {active && (
-          <span style={{
-            width: 17,
-            height: 3,
-            borderRadius: 5,
-            background: "#D4AF37",
-          }} />
+          <span
+            style={{
+              width: 17,
+              height: 3,
+              borderRadius: 5,
+              background: "#D4AF37",
+            }}
+          />
         )}
       </button>
     );
