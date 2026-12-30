@@ -153,10 +153,10 @@ useEffect(() => {
     setPackagesList(packages || []);
 
     const { data: investments, error: investmentsError } = await supabase
-      .from("investments")
-      .select("id, package_name, principal, daily_rate, duration_days, start_date, maturity_date, total_returns, status, last_dividend_hour, dividends_paid")
-      .eq("user_id", data.user.id)
-      .order("created_at", { ascending: false });
+  .from("investments")
+  .select("id, package_name, principal, hourly_rate, duration_hours, start_date, maturity_date, total_returns, total_payout, status, paid_at")
+  .eq("user_id", data.user.id)
+  .order("created_at", { ascending: false });
 
     if (investmentsError) {
       console.error("Investment history error:", investmentsError.message);
