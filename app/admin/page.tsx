@@ -143,8 +143,8 @@ const [
     .select("id, full_name, email, phone, created_at"),
 
   supabase.from("wallets")
-    .select("user_id, deposit_balance, promotional_balance, withdrawable_balance"),
-
+  .select("user_id, balance"),
+ 
   supabase.from("deposit_requests")
     .select("*", { count: "exact", head: true })
     .eq("status", "pending"),
