@@ -23,7 +23,7 @@ export default function Home() {
           fontSize: "28px",
           fontWeight: 800
         }}>
-          SHOPPA
+          XHARP
         </h1>
 
         <Link href="/login" style={{
@@ -55,7 +55,7 @@ export default function Home() {
             fontWeight: 700,
             marginBottom: "18px"
           }}>
-            WELCOME TO SHOPPA
+            WELCOME TO XHARP
           </p>
 
           <h2 style={{
@@ -114,7 +114,7 @@ export default function Home() {
         color: "#64748b",
         fontSize: "13px"
       }}>
-        © {new Date().getFullYear()} SHOPPA. All rights reserved.
+        © {new Date().getFullYear()} Xharp. All rights reserved.
       </footer>
     </main>
   );
