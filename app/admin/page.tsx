@@ -121,7 +121,7 @@ const [processingWithdrawal, setProcessingWithdrawal] = useState("");
       }
 
       const { data: isAdmin, error: adminError } =
-        await supabase.rpc("is_shoppa_admin");
+        await supabase.rpc("is_xharp_admin");
 
       if (adminError || !isAdmin) {
         router.replace("/dashboard");
@@ -323,7 +323,7 @@ setPackagesList(packageList);
   setProcessingDeposit(id);
   setError("");
 
-  const { error } = await supabase.rpc("approve_shoppa_deposit", {
+  const { error } = await supabase.rpc("approve_xharp_deposit", {
     p_deposit_id: id,
     p_admin_note: "Payment verified and approved",
   });
@@ -346,7 +346,7 @@ async function rejectDeposit(id: string) {
   setProcessingDeposit(id);
   setError("");
 
-  const { error } = await supabase.rpc("reject_shoppa_deposit", {
+  const { error } = await supabase.rpc("reject_xharp_deposit", {
     p_deposit_id: id,
     p_admin_note: note.trim(),
   });
@@ -370,7 +370,7 @@ async function rejectDeposit(id: string) {
   setProcessingWithdrawal(id);
   setError("");
 
-  const { error } = await supabase.rpc("approve_shoppa_withdrawal", {
+  const { error } = await supabase.rpc("approve_xharp_withdrawal", {
     p_withdrawal_id: id,
     p_admin_note: "Withdrawal approved",
   });
@@ -394,7 +394,7 @@ async function rejectDeposit(id: string) {
   setProcessingWithdrawal(id);
   setError("");
 
-  const { error } = await supabase.rpc("reject_shoppa_withdrawal", {
+  const { error } = await supabase.rpc("reject_xharp_withdrawal", {
     p_withdrawal_id: id,
     p_admin_note: note.trim(),
   });
@@ -418,7 +418,7 @@ async function rejectDeposit(id: string) {
   setProcessingWithdrawal(id);
   setError("");
 
-  const { error } = await supabase.rpc("mark_shoppa_withdrawal_paid", {
+  const { error } = await supabase.rpc("mark_xharp_withdrawal_paid", {
     p_withdrawal_id: id,
     p_admin_note: "Payment sent and confirmed",
   });
@@ -565,7 +565,7 @@ async function togglePackageStatus(pkg: InvestmentPackage) {
           marginBottom: 30,
         }}>
           <div>
-            <h1 style={{ color: "#172554", fontSize: 28 }}>SHOPPA</h1>
+            <h1 style={{ color: "#172554", fontSize: 28 }}>xharp</h1>
             <p style={{ color: "#64748b" }}>Administrator Panel</p>
           </div>
 
@@ -586,7 +586,7 @@ async function togglePackageStatus(pkg: InvestmentPackage) {
         </h2>
 
         <p style={{ color: "#64748b", marginTop: 7 }}>
-          Manage SHOPPA investors and financial activities.
+          Manage xharp investors and financial activities.
         </p>
 
         <nav style={{
