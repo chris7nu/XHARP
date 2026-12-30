@@ -1718,7 +1718,7 @@ return (
   gap: 8,
   zIndex: 1000,
 }}>
-   <nav>
+ 
   {[
     { label: "PACKAGES", tab: "Packages", icon: "📦", color: "#D4AF37" },
     { label: "INVESTMENTS", tab: "Investments", icon: "📈", color: "#10B981" },
