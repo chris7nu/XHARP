@@ -1378,25 +1378,6 @@ return (
   />
 </div>
 
-
-      <div style={{ marginTop: 18 }}>
-        <label>Mobile Money Number and Account Name</label>
-        <input
-          type="text"
-          value={paymentDetails}
-          onChange={(e) => setPaymentDetails(e.target.value)}
-          placeholder="e.g. 024XXXXXXX - Account Name"
-          style={{
-            display: "block",
-            width: "100%",
-            padding: 13,
-            marginTop: 8,
-            border: "1px solid #cbd5e1",
-            borderRadius: 8,
-          }}
-        />
-      </div>
-
       {Number(withdrawalAmount) >= 50 && (
         <div style={{
           background: "#f8fafc",
