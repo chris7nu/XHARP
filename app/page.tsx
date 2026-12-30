@@ -183,10 +183,7 @@ export default function Home() {
               margin: "0 auto 35px",
             }}
           >
-            Welcome to your XHARP account. Access your
-            investment packages, monitor your activities,
-            manage your wallet and follow your account
-            transactions in one place.
+         
           </p>
 
           <div
