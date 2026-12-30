@@ -1197,7 +1197,7 @@ async function togglePackageStatus(pkg: InvestmentPackage) {
                   GH₵ {pkg.amount.toFixed(2)}
                 </td>
                 <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
-                  {pkg.duration_days} days
+                  180 days
                 </td>
                 <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
                   {pkg.description || "—"}
