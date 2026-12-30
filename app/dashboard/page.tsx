@@ -50,7 +50,7 @@ const [referralsList, setReferralsList] = useState<any[]>([]);
 const [depositMessage, setDepositMessage] = useState("");
 const [depositLoading, setDepositLoading] = useState(false);
 const [pendingDepositId, setPendingDepositId] = useState("");
-
+ 
  
 async function purchasePackage(packageId: string) {
   if (purchaseLoading) return;
@@ -62,11 +62,16 @@ async function purchasePackage(packageId: string) {
     return;
   }
 
+  const principal = Number(pkg.amount);
+  const returns = principal * 0.015 * 4320;
+  const totalPayout = principal + returns;
+
   const confirmed = window.confirm(
-    `Confirm purchase of ${pkg.package_name} for GH₵${Number(pkg.amount).toFixed(2)}?\n\n` +
-    `Duration: ${pkg.duration_days} days\n` +
-     `Daily return: 15%\n` +
-`Total projected return: GH₵${(Number(pkg.amount) * 0.15 * 90).toFixed(2)}\n\n` +
+    `Confirm purchase of ${pkg.package_name} for GH₵${principal.toFixed(2)}?\n\n` +
+    `Duration: 180 days\n` +
+    `Hourly return rate: 1.5%\n` +
+    `Projected returns: GH₵${returns.toFixed(2)}\n` +
+    `Projected total payout: GH₵${totalPayout.toFixed(2)}\n\n` +
     `Your investment starts immediately after confirmation.`
   );
 
@@ -77,7 +82,7 @@ async function purchasePackage(packageId: string) {
   setPurchaseMessage("");
 
   const { data, error } = await supabase.rpc(
-    "purchase_shoppa_investment",
+    "purchase_xharp_investment",
     { p_package_id: packageId }
   );
 
@@ -90,34 +95,44 @@ async function purchasePackage(packageId: string) {
   }
 
   if (!data?.success) {
-    setPurchaseMessage("Purchase could not be completed.");
+    setPurchaseMessage(data?.message || "Purchase could not be completed.");
     return;
   }
 
-  setPurchaseBalance(Number(data.remaining_purchase_balance));
-  setWithdrawableBalance(Number(data.remaining_withdrawable_balance));
- const { data: userData } = await supabase.auth.getUser();
+  const { data: userData } = await supabase.auth.getUser();
 
-if (userData.user) {
-    const { data: investments, error: investmentsError } = await supabase
-  .from("investments")
-  .select("id, package_name, principal, daily_rate, duration_days, start_date, maturity_date, total_returns, status, last_dividend_hour, dividends_paid")
-  .eq("user_id", data.user.id)
-  .order("created_at", { ascending: false });
+  if (userData.user) {
+    const { data: wallet } = await supabase
+      .from("wallets")
+      .select("balance")
+      .eq("user_id", userData.user.id)
+      .single();
 
-if (investmentsError) {
-  console.error("Investment history error:", investmentsError.message);
-} else {
-  setInvestmentsList(investments || []);
-}
+    if (wallet) {
+      setPurchaseBalance(Number(wallet.balance || 0));
+      setWithdrawableBalance(0);
+    }
 
-     setPurchaseMessage(
-    `Success! Your ${data.package_name} investment is now active. ` +
-    `Total return at maturity: GH₵${Number(data.total_returns).toFixed(2)}.`
+    const { data: investments, error: investmentsError } =
+      await supabase
+        .from("investments")
+        .select("id, package_name, principal, hourly_rate, duration_hours, start_date, maturity_date, total_returns, total_payout, status")
+        .eq("user_id", userData.user.id)
+        .order("created_at", { ascending: false });
+
+    if (investmentsError) {
+      console.error("Investment history error:", investmentsError.message);
+    } else {
+      setInvestmentsList(investments || []);
+    }
+  }
+
+  setPurchaseMessage(
+    `Success! Your ${data.package_name || pkg.package_name} investment is now active.`
   );
 }
-}
 
+   
 useEffect(() => {
   async function loadUser() {
     const { data, error } = await supabase.auth.getUser();
