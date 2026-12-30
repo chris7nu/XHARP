@@ -164,18 +164,18 @@ useEffect(() => {
       setInvestmentsList(investments || []);
     }
 
-    const { data: wallet, error: walletError } = await supabase
-      .from("wallets")
-      .select("purchase_balance, withdrawable_balance")
-      .eq("user_id", data.user.id)
-      .single();
+     const { data: wallet, error: walletError } = await supabase
+  .from("wallets")
+  .select("balance")
+  .eq("user_id", data.user.id)
+  .single();
 
-    if (walletError) {
-      console.error("Wallet loading error:", walletError.message);
-    } else if (wallet) {
-      setPurchaseBalance(Number(wallet.purchase_balance || 0));
-      setWithdrawableBalance(Number(wallet.withdrawable_balance || 0));
-    }
+if (walletError) {
+  console.error("Wallet loading error:", walletError.message);
+} else if (wallet) {
+  setPurchaseBalance(Number(wallet.balance || 0));
+  setWithdrawableBalance(0);
+}
 
     const { data: withdrawals, error: withdrawalsError } = await supabase
       .from("withdrawal_requests")
@@ -268,7 +268,7 @@ useEffect(() => {
   setWithdrawalLoading(true);
 
   const { data, error } = await supabase.rpc(
-    "submit_shoppa_withdrawal",
+    "submit_XHARP_withdrawal",
     {
       p_requested_amount: amount,
       p_payment_method: paymentMethod,
@@ -427,7 +427,7 @@ async function submitDeposit() {
     fontWeight: 800,
     letterSpacing: 1,
   }}>
-    SHOPPA
+    XHARP
   </h1>
 
   <p style={{
@@ -465,10 +465,10 @@ async function submitDeposit() {
   marginTop: 5,
   fontSize: 13,
 }}>
-  Here's an overview of your SHOPPA account.
+  Here's an overview of your XHARP account.
 </p>
        
-        {/* SHOPPA Shopping Image Slider */}
+        {/* XHARP Shopping Image Slider */}
         <div style={{
           position: "relative",
           width: "100%",
@@ -481,7 +481,7 @@ async function submitDeposit() {
         }}>
           <img
             src={slideImages[activeSlide]}
-            alt="SHOPPA shopping experience"
+            alt="XHARP shopping experience"
             style={{
               width: "100%",
               height: "100%",
@@ -506,7 +506,7 @@ async function submitDeposit() {
   fontSize: 19,
   fontWeight: 800,
 }}>
-  Welcome to SHOPPA
+  Welcome to XHARP
 </h2>
 
 <p style={{
@@ -608,7 +608,7 @@ async function submitDeposit() {
       boxShadow: "0 5px 14px rgba(8,119,185,0.25)",
     }}
   >
-    ✈️ JOIN THE OFFICIAL SHOPPA TELEGRAM COMMUNITY
+    ✈️ JOIN THE OFFICIAL XHARP TELEGRAM COMMUNITY
   </a>
 )}
        
