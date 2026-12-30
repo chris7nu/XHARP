@@ -40,6 +40,10 @@ useEffect(() => {
 const [withdrawalAmount, setWithdrawalAmount] = useState("");
 const [paymentMethod, setPaymentMethod] = useState("Mobile Money");
 const [paymentDetails, setPaymentDetails] = useState("");
+ const [mobileNetwork, setMobileNetwork] = useState("MTN");
+const [accountName, setAccountName] = useState("");
+const [bankName, setBankName] = useState("");
+const [accountNumber, setAccountNumber] = useState("");
 const [withdrawalMessage, setWithdrawalMessage] = useState("");
 const [withdrawalLoading, setWithdrawalLoading] = useState(false);
  const [withdrawalHistory, setWithdrawalHistory] = useState<any[]>([]);
@@ -201,12 +205,12 @@ if (walletError) {
       setReferralCode(profile?.referral_code || "");
     }
 
-    const { data: referrals, error: referralsError } = await supabase
-      .from("referrals")
-      .select("id, referred_user_id, first_purchase_amount, commission_amount, status, created_at")
-      .eq("referrer_id", data.user.id)
-      .order("created_at", { ascending: false });
-
+     const { data: referrals, error: referralsError } = await supabase
+  .from("referrals")
+  .select("id, referred_user_id, first_investment_amount, commission_rate, commission_amount, status, created_at, paid_at")
+  .eq("referrer_id", data.user.id)
+  .order("created_at", { ascending: false });
+   
     if (referralsError) {
       console.error("Referral history error:", referralsError.message);
     } else {
@@ -1296,24 +1300,84 @@ return (
         />
       </div>
 
-      <div style={{ marginTop: 18 }}>
-        <label>Payment Method</label>
-        <select
-          value={paymentMethod}
-          onChange={(e) => setPaymentMethod(e.target.value)}
-          style={{
-            display: "block",
-            width: "100%",
-            padding: 13,
-            marginTop: 8,
-            border: "1px solid #cbd5e1",
-            borderRadius: 8,
-            background: "white",
-          }}
-        >
-          <option value="Mobile Money">Mobile Money</option>
-        </select>
-      </div>
+       
+<div style={{ marginTop: 18 }}>
+  <label>Payment Method</label>
+  <select
+    value={paymentMethod}
+    onChange={(e) => setPaymentMethod(e.target.value)}
+    style={{
+      display: "block",
+      width: "100%",
+      padding: 13,
+      marginTop: 8,
+      borderRadius: 10,
+    }}
+  >
+    <option value="Mobile Money">Mobile Money</option>
+    <option value="Bank">Bank Transfer</option>
+  </select>
+</div>
+
+{paymentMethod === "Mobile Money" ? (
+  <>
+    <div style={{ marginTop: 18 }}>
+      <label>Mobile Network</label>
+      <select
+        value={mobileNetwork}
+        onChange={(e) => setMobileNetwork(e.target.value)}
+        style={{ display: "block", width: "100%", padding: 13, marginTop: 8 }}
+      >
+        <option value="MTN">MTN</option>
+        <option value="Telecel">Telecel</option>
+        <option value="AT">AT</option>
+      </select>
+    </div>
+
+    <div style={{ marginTop: 18 }}>
+      <label>Mobile Money Number</label>
+      <input
+        value={paymentDetails}
+        onChange={(e) => setPaymentDetails(e.target.value)}
+        placeholder="024XXXXXXX"
+        style={{ display: "block", width: "100%", padding: 13, marginTop: 8 }}
+      />
+    </div>
+  </>
+) : (
+  <>
+    <div style={{ marginTop: 18 }}>
+      <label>Bank Name</label>
+      <input
+        value={bankName}
+        onChange={(e) => setBankName(e.target.value)}
+        placeholder="Enter bank name"
+        style={{ display: "block", width: "100%", padding: 13, marginTop: 8 }}
+      />
+    </div>
+
+    <div style={{ marginTop: 18 }}>
+      <label>Account Number</label>
+      <input
+        value={accountNumber}
+        onChange={(e) => setAccountNumber(e.target.value)}
+        placeholder="Enter account number"
+        style={{ display: "block", width: "100%", padding: 13, marginTop: 8 }}
+      />
+    </div>
+  </>
+)}
+
+<div style={{ marginTop: 18 }}>
+  <label>Account Name</label>
+  <input
+    value={accountName}
+    onChange={(e) => setAccountName(e.target.value)}
+    placeholder="Enter account holder's name"
+    style={{ display: "block", width: "100%", padding: 13, marginTop: 8 }}
+  />
+</div>
+
 
       <div style={{ marginTop: 18 }}>
         <label>Mobile Money Number and Account Name</label>
