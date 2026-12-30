@@ -203,7 +203,6 @@ if (queryError) {
           const wallet = walletMap.get(profile.id);
 
           return {
-             return {
           id: profile.id,
           full_name: profile.full_name || "Unnamed Investor",
           email: profile.email,
