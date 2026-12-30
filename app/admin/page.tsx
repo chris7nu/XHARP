@@ -203,15 +203,14 @@ if (queryError) {
           const wallet = walletMap.get(profile.id);
 
           return {
-            id: profile.id,
-            full_name: profile.full_name || "Unnamed Investor",
-            email: profile.email,
-            phone: profile.phone,
-            created_at: profile.created_at,
-            deposit_balance: Number(wallet?.deposit_balance ?? 0),
-            promotional_balance: Number(wallet?.promotional_balance ?? 0),
-            withdrawable_balance: Number(wallet?.withdrawable_balance ?? 0),
-          };
+             return {
+          id: profile.id,
+          full_name: profile.full_name || "Unnamed Investor",
+          email: profile.email,
+          phone: profile.phone,
+          created_at: profile.created_at,
+          balance: Number(wallet?.balance ?? 0),
+         };
         }
       );
      const profileMap = new Map(
