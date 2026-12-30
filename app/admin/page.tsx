@@ -57,14 +57,13 @@ type InvestmentRecord = {
   investor_phone: string;
 };
 
-type InvestmentPackage = {
+ type InvestmentPackage = {
   id: string;
   package_name: string;
   amount: number;
   description: string | null;
-  duration_days: number;
   is_active: boolean;
- image_url: string | null;
+  image_url: string | null;
   created_at: string;
 };
 
@@ -432,16 +431,13 @@ async function rejectDeposit(id: string) {
  
 async function savePackage() {
   const amount = Number(packageAmount);
-  const duration = Number(packageDuration);
 
   if (
     !packageName.trim() ||
     !Number.isFinite(amount) ||
-    amount <= 0 ||
-    !Number.isInteger(duration) ||
-    duration <= 0
+    amount <= 0
   ) {
-    setError("Enter a valid package name, amount and duration.");
+    setError("Enter a valid package name and investment amount.");
     return;
   }
 
@@ -452,17 +448,18 @@ async function savePackage() {
     package_name: string;
     amount: number;
     description: string | null;
-    duration_days: number;
     image_url?: string | null;
   } = {
     package_name: packageName.trim(),
     amount,
     description: packageDescription.trim() || null,
-    duration_days: duration,
   };
 
   if (packageImage) {
-    const safeFileName = packageImage.name.replace(/[^a-zA-Z0-9.-]/g, "-");
+    const safeFileName = packageImage.name.replace(
+      /[^a-zA-Z0-9.-]/g,
+      "-"
+    );
     const imagePath = `${Date.now()}-${safeFileName}`;
 
     const { error: uploadError } = await supabase.storage
@@ -501,20 +498,19 @@ async function savePackage() {
     return;
   }
 
-  window.alert("Investment package saved successfully.");
+  window.alert("XHARP investment package saved successfully.");
   window.location.reload();
 }
-   
- function editPackage(pkg: InvestmentPackage) {
+
+function editPackage(pkg: InvestmentPackage) {
   setEditingPackageId(pkg.id);
   setPackageName(pkg.package_name);
   setPackageAmount(String(pkg.amount));
   setPackageDescription(pkg.description || "");
-  setPackageDuration(String(pkg.duration_days));
   setPackageImage(null);
   setPackageImagePreview(pkg.image_url || "");
 }
- 
+
 async function togglePackageStatus(pkg: InvestmentPackage) {
   const { error } = await supabase
     .from("investment_packages")
