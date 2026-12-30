@@ -722,6 +722,8 @@ async function submitDeposit() {
 }}>
   My Active Investments
 </h3>
+   {activeTab === "Investments" && (
+  <>
 
 {investmentsList.filter((investment) => investment.status === "active").length === 0 ? (
   <p style={{ color: "#64748b", marginBottom: 25 }}>
@@ -1060,8 +1062,12 @@ return (
   </div>
 )}
     <h3 style={{ fontSize: 22, color: "#172554", marginBottom: 20 }}>
+     {activeTab === "Packages" && (
+  <>
       Available Investment Packages
     </h3>
+     </>
+)}
    {purchaseMessage && (
   <p style={{
     padding: 12,
@@ -1157,7 +1163,8 @@ return (
           </div>
         ))}
       </div>
-    )}
+        )}
+  </>
   </section>
  ) : activeTab === "Wallet" ? (
   <section style={{
