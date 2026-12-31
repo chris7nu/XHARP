@@ -722,352 +722,437 @@ async function submitDeposit() {
   </section>
 ) : activeTab === "Packages" || activeTab === "Investments" ? (
   <section>
+ 
 {activeTab === "Investments" && (
   <>
-    <h3 style={{
-      fontSize: 22,
-      color: "#172554",
-      marginBottom: 20,
-    }}>
-      My Active Investments
-    </h3>
-    
-{investmentsList.filter((investment) => investment.status === "active").length === 0 ? (
-  <p style={{ color: "#64748b", marginBottom: 25 }}>
-    You have no active investments yet.
-  </p>
-) : (
-  <div style={{
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-    gap: 20,
-    marginBottom: 30,
-  }}>
-     
-{investmentsList
-  .filter((investment) => investment.status === "active")
-  .map((investment) => {
-    const principal = Number(investment.principal);
-    const dailyRate = Number(investment.daily_rate);
-    const totalHours = Number(investment.duration_days) * 24;
-
-    const elapsedHours = Math.min(
-      totalHours,
-      Math.max(
-        0,
-        Math.floor(
-          (Date.now() - new Date(investment.start_date).getTime()) /
-            (1000 * 60 * 60)
-        )
-      )
-    );
-
-    const remainingHours = Math.max(0, totalHours - elapsedHours);
-    const progress = totalHours > 0
-      ? (elapsedHours / totalHours) * 100
-      : 0;
-
-    const dividendsPaid = Number(investment.dividends_paid || 0);
-   const lastDividendHour = Number(investment.last_dividend_hour || 0);
-
-const lastDividendUpdate = lastDividendHour > 0
-  ? new Date(
-      new Date(investment.start_date).getTime() +
-      lastDividendHour * 60 * 60 * 1000
-    )
-  : null;
-    const remainingReturns = Math.max(
-      0,
-      Number(investment.total_returns) - dividendsPaid
-    );
-        
-return (
-  <div
-    key={investment.id}
-    style={{
-      background: "#ffffff",
-      padding: 20,
-      borderRadius: 20,
-      border: "1px solid #dbe5f2",
-      boxShadow: "0 6px 20px rgba(30, 64, 175, 0.07)",
-      marginBottom: 20,
-    }}
-  >
-    {/* Investment heading */}
     <div style={{
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      gap: 10,
-      marginBottom: 20,
-    }}>
-      <h4 style={{
-        color: "#172554",
-        fontSize: 18,
-        fontWeight: 800,
-        margin: 0,
-      }}>
-        {investment.package_name}
-      </h4>
-
-      <span style={{
-        background: "#dcfce7",
-        color: "#15803d",
-        padding: "6px 12px",
-        borderRadius: 20,
-        fontSize: 11,
-        fontWeight: 800,
-      }}>
-        ACTIVE
-      </span>
-    </div>
-
-    {/* Financial information */}
-    <div style={{
-      display: "grid",
-      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-      gap: 10,
-    }}>
-      <div style={{
-        background: "#eff6ff",
-        padding: 14,
-        borderRadius: 13,
-      }}>
-        <p style={{ color: "#1d4ed8", fontSize: 11, fontWeight: 700, margin: 0 }}>
-          AMOUNT INVESTED
-        </p>
-        <h3 style={{ color: "#1e3a8a", fontSize: 19, margin: "7px 0 0" }}>
-          GH₵{principal.toFixed(2)}
-        </h3>
-      </div>
-
-      <div style={{
-        background: "#ecfdf5",
-        padding: 14,
-        borderRadius: 13,
-      }}>
-        <p style={{ color: "#15803d", fontSize: 11, fontWeight: 700, margin: 0 }}>
-          HOURLY DIVIDEND
-        </p>
-        <h3 style={{ color: "#166534", fontSize: 19, margin: "7px 0 0" }}>
-          GH₵{(principal * dailyRate / 24).toFixed(3)}
-        </h3>
-      </div>
-
-      <div style={{
-        background: "#fff7ed",
-        padding: 14,
-        borderRadius: 13,
-      }}>
-        <p style={{ color: "#c2410c", fontSize: 11, fontWeight: 700, margin: 0 }}>
-          DAILY RETURN
-        </p>
-        <h3 style={{ color: "#9a3412", fontSize: 19, margin: "7px 0 0" }}>
-          GH₵{(principal * dailyRate).toFixed(2)}
-        </h3>
-      </div>
-
-      <div style={{
-        background: "#f5f3ff",
-        padding: 14,
-        borderRadius: 13,
-      }}>
-        <p style={{ color: "#6d28d9", fontSize: 11, fontWeight: 700, margin: 0 }}>
-          TOTAL PROJECTED RETURN
-        </p>
-        <h3 style={{ color: "#5b21b6", fontSize: 19, margin: "7px 0 0" }}>
-          GH₵{Number(investment.total_returns).toFixed(2)}
-        </h3>
-      </div>
-    </div>
-
-    {/* Dividend earnings */}
-    <div style={{
-      marginTop: 16,
-      padding: 17,
-      background: "linear-gradient(135deg, #ecfdf5, #f0fdf4)",
-      border: "1px solid #bbf7d0",
-      borderRadius: 15,
+      padding: 21,
+      borderRadius: 18,
+      marginBottom: 23,
+      background: "linear-gradient(135deg, #1c3021, #0b120e)",
+      border: "1px solid rgba(212,167,44,0.4)",
+      boxShadow: "0 9px 22px rgba(0,0,0,0.35)",
     }}>
       <p style={{
-        color: "#166534",
-        fontSize: 13,
-        fontWeight: 800,
-        margin: 0,
+        color: "#c9a646",
+        fontSize: 10,
+        fontWeight: 900,
+        letterSpacing: 2,
       }}>
-        DIVIDENDS EARNED
+        YOUR PORTFOLIO
       </p>
-
       <h2 style={{
-        color: "#15803d",
-        fontSize: 29,
-        fontWeight: 800,
-        margin: "7px 0",
+        color: "#f3e3ad",
+        fontSize: 23,
+        fontWeight: 900,
+        marginTop: 8,
       }}>
-        GH₵{dividendsPaid.toFixed(2)}
+        My Investments
       </h2>
-
       <p style={{
-        color: "#475569",
-        fontSize: 13,
-        margin: "8px 0 0",
+        color: "#a7b6aa",
+        fontSize: 12,
+        marginTop: 7,
       }}>
-        Remaining projected dividends:
-        <strong> GH₵{remainingReturns.toFixed(2)}</strong>
+        Monitor your active investments and matured payouts.
       </p>
-
-      <div style={{
-        borderTop: "1px solid #bbf7d0",
-        marginTop: 13,
-        paddingTop: 11,
-      }}>
-        <p style={{
-          color: "#64748b",
-          fontSize: 12,
-          margin: 0,
-        }}>
-          Last dividend update
-        </p>
-
-        <p style={{
-          color: "#334155",
-          fontSize: 13,
-          fontWeight: 600,
-          margin: "5px 0 0",
-        }}>
-          {lastDividendUpdate
-            ? lastDividendUpdate.toLocaleString()
-            : "Awaiting first completed hour"}
-        </p>
-      </div>
     </div>
 
-    {/* Investment progress */}
-    <div style={{ marginTop: 22 }}>
-      <div style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        marginBottom: 9,
-      }}>
-        <strong style={{ color: "#334155", fontSize: 14 }}>
-          Investment progress
-        </strong>
-
-        <strong style={{ color: "#2563eb", fontSize: 14 }}>
-          {progress.toFixed(1)}%
-        </strong>
-      </div>
-
-      <div style={{
-        width: "100%",
-        height: 11,
-        background: "#e2e8f0",
-        borderRadius: 20,
-        overflow: "hidden",
-      }}>
-        <div style={{
-          width: `${progress}%`,
-          height: "100%",
-          background: "linear-gradient(90deg, #2563eb, #16a34a)",
-          borderRadius: 20,
-          transition: "width 0.4s ease",
-        }} />
-      </div>
-
-      <div style={{
-        display: "flex",
-        justifyContent: "space-between",
-        gap: 10,
-        marginTop: 13,
-      }}>
-        <div>
-          <p style={{ color: "#64748b", fontSize: 11, margin: 0 }}>
-            HOURS COMPLETED
-          </p>
-          <strong style={{ color: "#172554", fontSize: 14 }}>
-            {elapsedHours} / {totalHours}
-          </strong>
-        </div>
-
-        <div style={{ textAlign: "right" }}>
-          <p style={{ color: "#64748b", fontSize: 11, margin: 0 }}>
-            TIME REMAINING
-          </p>
-          <strong style={{ color: "#172554", fontSize: 14 }}>
-            {Math.floor(remainingHours / 24)} days, {remainingHours % 24} hours
-          </strong>
-        </div>
-      </div>
-    </div>
-
-    {/* Maturity information */}
-    <div style={{
-      marginTop: 18,
-      padding: 13,
-      background: "#f8fafc",
-      borderRadius: 12,
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
+    <h3 style={{
+      color: "#e7ce83",
+      fontSize: 16,
+      fontWeight: 900,
+      marginBottom: 15,
     }}>
-      <span style={{ color: "#64748b", fontSize: 13 }}>
-        Maturity date
-      </span>
+      ACTIVE INVESTMENTS
+    </h3>
 
-      <strong style={{ color: "#172554", fontSize: 14 }}>
-        {new Date(investment.maturity_date).toLocaleDateString()}
-      </strong>
-     </div>
-   </div>
-  );
-})}
-  </div>
-)}
+    {investmentsList.filter(i => i.status === "active").length === 0 ? (
+      <div style={{
+        padding: 24,
+        borderRadius: 16,
+        background: "#121b15",
+        border: "1px solid rgba(212,167,44,0.2)",
+        color: "#a7b6aa",
+        textAlign: "center",
+        marginBottom: 30,
+      }}>
+        You have no active investments yet.
+      </div>
+    ) : (
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+        gap: 17,
+        marginBottom: 30,
+      }}>
+        {investmentsList
+          .filter(i => i.status === "active")
+          .map(investment => {
+            const principal = Number(investment.principal || 0);
+            const hourlyRate = Number(investment.hourly_rate || 0.015);
+            const totalHours = Number(investment.duration_hours || 4320);
 
-   <h3 style={{
-  fontSize: 22,
-  color: "#172554",
-  marginBottom: 20,
-}}>
-  Completed Investments
-</h3>
+            const startTime = new Date(investment.start_date).getTime();
 
-{investmentsList.filter((investment) => investment.status === "completed").length === 0 ? (
-  <p style={{ color: "#64748b", marginBottom: 25 }}>
-    No completed investments yet.
-  </p>
-) : (
-  <div style={{
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-    gap: 20,
-    marginBottom: 30,
-  }}>
-    {investmentsList
-      .filter((investment) => investment.status === "completed")
-      .map((investment) => (
-        <div key={investment.id} style={{
-          background: "white",
-          padding: 20,
-          borderRadius: 12,
-          border: "1px solid #e2e8f0",
-        }}>
-          <h4 style={{ color: "#172554", fontSize: 18 }}>
-            {investment.package_name}
-          </h4>
+            const elapsedHours = Math.min(
+              totalHours,
+              Math.max(0, Math.floor(
+                (Date.now() - startTime) / 3600000
+              ))
+            );
 
-          <p>Amount invested: GH₵{Number(investment.principal).toFixed(2)}</p>
-          <p>Total return paid: GH₵{Number(investment.total_returns).toFixed(2)}</p>
-          <p>Completed: {new Date(investment.maturity_date).toLocaleDateString()}</p>
+            const remainingHours = Math.max(0, totalHours - elapsedHours);
 
-          <p style={{ color: "#16a34a", fontWeight: 700, marginTop: 10 }}>
-            COMPLETED
-          </p>
-        </div>
-      ))}
-   </div>
-)}
+            const progress = totalHours > 0
+              ? (elapsedHours / totalHours) * 100
+              : 0;
+
+            const projectedReturn = Number(investment.total_returns || 0);
+            const totalPayout = Number(
+              investment.total_payout || principal + projectedReturn
+            );
+
+            const earnedSoFar = principal * hourlyRate * elapsedHours;
+
+            return (
+              <div key={investment.id} style={{
+                padding: 19,
+                borderRadius: 18,
+                background: "linear-gradient(145deg, #1b2a20, #0b120e)",
+                border: "1px solid rgba(212,167,44,0.35)",
+                boxShadow: "0 9px 20px rgba(0,0,0,0.35)",
+              }}>
+                <div style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 8,
+                  marginBottom: 18,
+                }}>
+                  <h4 style={{
+                    color: "#f0dfa8",
+                    fontSize: 17,
+                    fontWeight: 900,
+                  }}>
+                    {investment.package_name}
+                  </h4>
+
+                  <span style={{
+                    padding: "6px 10px",
+                    borderRadius: 20,
+                    background: "#16452d",
+                    color: "#6ce0a3",
+                    fontSize: 9,
+                    fontWeight: 900,
+                  }}>
+                    ACTIVE
+                  </span>
+                </div>
+
+                <div style={{
+                  padding: 15,
+                  borderRadius: 13,
+                  background: "linear-gradient(145deg, #263a2a, #111b14)",
+                  border: "1px solid rgba(212,167,44,0.2)",
+                }}>
+                  <p style={{
+                    color: "#9aaa9c",
+                    fontSize: 10,
+                    fontWeight: 800,
+                  }}>
+                    INVESTED CAPITAL
+                  </p>
+                  <h2 style={{
+                    color: "#f0d477",
+                    fontSize: 23,
+                    fontWeight: 900,
+                    marginTop: 6,
+                  }}>
+                    GH₵ {principal.toFixed(2)}
+                  </h2>
+                </div>
+
+                <div style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: 10,
+                  marginTop: 12,
+                }}>
+                  <div style={{
+                    padding: 12,
+                    borderRadius: 12,
+                    background: "rgba(255,255,255,0.04)",
+                  }}>
+                    <p style={{ color: "#91a093", fontSize: 9 }}>
+                      HOURLY RETURN
+                    </p>
+                    <strong style={{
+                      color: "#65d99b",
+                      fontSize: 14,
+                      display: "block",
+                      marginTop: 6,
+                    }}>
+                      GH₵ {(principal * hourlyRate).toFixed(2)}
+                    </strong>
+                  </div>
+
+                  <div style={{
+                    padding: 12,
+                    borderRadius: 12,
+                    background: "rgba(255,255,255,0.04)",
+                  }}>
+                    <p style={{ color: "#91a093", fontSize: 9 }}>
+                      PROJECTED RETURN
+                    </p>
+                    <strong style={{
+                      color: "#e8ce7c",
+                      fontSize: 14,
+                      display: "block",
+                      marginTop: 6,
+                    }}>
+                      GH₵ {projectedReturn.toFixed(2)}
+                    </strong>
+                  </div>
+
+                  <div style={{
+                    padding: 12,
+                    borderRadius: 12,
+                    background: "rgba(255,255,255,0.04)",
+                  }}>
+                    <p style={{ color: "#91a093", fontSize: 9 }}>
+                      ACCRUED RETURN*
+                    </p>
+                    <strong style={{
+                      color: "#65d99b",
+                      fontSize: 14,
+                      display: "block",
+                      marginTop: 6,
+                    }}>
+                      GH₵ {earnedSoFar.toFixed(2)}
+                    </strong>
+                  </div>
+
+                  <div style={{
+                    padding: 12,
+                    borderRadius: 12,
+                    background: "rgba(255,255,255,0.04)",
+                  }}>
+                    <p style={{ color: "#91a093", fontSize: 9 }}>
+                      TOTAL AT MATURITY
+                    </p>
+                    <strong style={{
+                      color: "#e8ce7c",
+                      fontSize: 14,
+                      display: "block",
+                      marginTop: 6,
+                    }}>
+                      GH₵ {totalPayout.toFixed(2)}
+                    </strong>
+                  </div>
+                </div>
+
+                <div style={{ marginTop: 20 }}>
+                  <div style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    marginBottom: 9,
+                  }}>
+                    <strong style={{
+                      color: "#d9d4bf",
+                      fontSize: 11,
+                    }}>
+                      INVESTMENT PROGRESS
+                    </strong>
+                    <strong style={{
+                      color: "#e8ce7c",
+                      fontSize: 12,
+                    }}>
+                      {progress.toFixed(1)}%
+                    </strong>
+                  </div>
+
+                  <div style={{
+                    height: 10,
+                    borderRadius: 20,
+                    background: "#28352b",
+                    overflow: "hidden",
+                  }}>
+                    <div style={{
+                      width: `${progress}%`,
+                      height: "100%",
+                      background: "linear-gradient(90deg, #16834c, #e2bd52)",
+                      borderRadius: 20,
+                    }} />
+                  </div>
+                </div>
+
+                <div style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  gap: 10,
+                  marginTop: 17,
+                }}>
+                  <div>
+                    <p style={{ color: "#89988b", fontSize: 9 }}>
+                      ELAPSED
+                    </p>
+                    <strong style={{ color: "#e4dfca", fontSize: 12 }}>
+                      {elapsedHours} hours
+                    </strong>
+                  </div>
+
+                  <div style={{ textAlign: "right" }}>
+                    <p style={{ color: "#89988b", fontSize: 9 }}>
+                      TIME REMAINING
+                    </p>
+                    <strong style={{ color: "#e4dfca", fontSize: 12 }}>
+                      {Math.floor(remainingHours / 24)}d {remainingHours % 24}h
+                    </strong>
+                  </div>
+                </div>
+
+                <div style={{
+                  marginTop: 16,
+                  paddingTop: 13,
+                  borderTop: "1px solid rgba(255,255,255,0.08)",
+                }}>
+                  <p style={{ color: "#89988b", fontSize: 10 }}>
+                    MATURITY DATE
+                  </p>
+                  <strong style={{
+                    color: "#e8ce7c",
+                    fontSize: 13,
+                    display: "block",
+                    marginTop: 5,
+                  }}>
+                    {new Date(investment.maturity_date).toLocaleString()}
+                  </strong>
+                </div>
+
+                <p style={{
+                  color: "#849286",
+                  fontSize: 9,
+                  marginTop: 12,
+                  lineHeight: 1.5,
+                }}>
+                  *Accrued return is an estimate, not a wallet credit.
+                  Capital and return are scheduled for payout at maturity.
+                </p>
+              </div>
+            );
+          })}
+      </div>
+    )}
+
+    <h3 style={{
+      color: "#e7ce83",
+      fontSize: 16,
+      fontWeight: 900,
+      marginBottom: 15,
+    }}>
+      MATURED INVESTMENTS
+    </h3>
+
+    {investmentsList.filter(i => i.status === "matured").length === 0 ? (
+      <div style={{
+        padding: 22,
+        borderRadius: 16,
+        background: "#121b15",
+        border: "1px solid rgba(212,167,44,0.2)",
+        color: "#a7b6aa",
+        textAlign: "center",
+      }}>
+        No matured investments yet.
+      </div>
+    ) : (
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(245px, 1fr))",
+        gap: 15,
+      }}>
+        {investmentsList
+          .filter(i => i.status === "matured")
+          .map(investment => (
+            <div key={investment.id} style={{
+              padding: 19,
+              borderRadius: 17,
+              background: "linear-gradient(145deg, #203326, #0c140e)",
+              border: "1px solid rgba(212,167,44,0.4)",
+              boxShadow: "0 8px 18px rgba(0,0,0,0.3)",
+            }}>
+              <span style={{
+                color: "#65d99b",
+                fontSize: 10,
+                fontWeight: 900,
+                letterSpacing: 1,
+              }}>
+                ✓ MATURITY COMPLETED
+              </span>
+
+              <h4 style={{
+                color: "#f0dfa8",
+                fontSize: 18,
+                fontWeight: 900,
+                marginTop: 12,
+              }}>
+                {investment.package_name}
+              </h4>
+
+              <p style={{
+                color: "#9aaa9c",
+                fontSize: 11,
+                marginTop: 15,
+              }}>
+                Original investment
+              </p>
+              <strong style={{ color: "#e8ce7c", fontSize: 16 }}>
+                GH₵ {Number(investment.principal).toFixed(2)}
+              </strong>
+
+              <p style={{
+                color: "#9aaa9c",
+                fontSize: 11,
+                marginTop: 13,
+              }}>
+                Total investment return
+              </p>
+              <strong style={{ color: "#65d99b", fontSize: 16 }}>
+                GH₵ {Number(investment.total_returns).toFixed(2)}
+              </strong>
+
+              <div style={{
+                marginTop: 15,
+                padding: 13,
+                borderRadius: 12,
+                background: "rgba(212,167,44,0.09)",
+              }}>
+                <p style={{ color: "#9aaa9c", fontSize: 10 }}>
+                  TOTAL PAYOUT
+                </p>
+                <strong style={{
+                  color: "#f0d477",
+                  fontSize: 21,
+                  display: "block",
+                  marginTop: 5,
+                }}>
+                  GH₵ {Number(investment.total_payout || 0).toFixed(2)}
+                </strong>
+              </div>
+
+              <p style={{
+                color: "#89988b",
+                fontSize: 10,
+                marginTop: 13,
+              }}>
+                Completed: {investment.paid_at
+                  ? new Date(investment.paid_at).toLocaleString()
+                  : new Date(investment.maturity_date).toLocaleString()}
+              </p>
+            </div>
+          ))}
+      </div>
+    )}
   </>
 )}
 
