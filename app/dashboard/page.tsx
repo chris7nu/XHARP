@@ -1071,43 +1071,85 @@ return (
   </>
 )}
 
+ 
 {activeTab === "Packages" && (
   <>
-    <h3 style={{
-      fontSize: 22,
-      color: "#172554",
-      marginBottom: 20,
+    <div style={{
+      marginBottom: 22,
+      padding: "20px",
+      borderRadius: 18,
+      background: "linear-gradient(135deg, #19291d, #0b120d)",
+      border: "1px solid rgba(212,167,44,0.35)",
+      boxShadow: "0 8px 20px rgba(0,0,0,0.3)",
     }}>
-      Available Investment Packages
-    </h3>
-   {purchaseMessage && (
-  <p style={{
-    padding: 12,
-    marginBottom: 18,
-    borderRadius: 8,
-    background: "#eff6ff",
-    color: "#1e40af",
-  }}>
-    {purchaseMessage}
-  </p>
-)}
+      <p style={{
+        color: "#c9a646",
+        fontSize: 10,
+        fontWeight: 900,
+        letterSpacing: 3,
+      }}>
+        BUILD YOUR PORTFOLIO
+      </p>
+
+      <h2 style={{
+        color: "#f5e4a6",
+        fontSize: 23,
+        fontWeight: 900,
+        marginTop: 8,
+      }}>
+        Investment Packages
+      </h2>
+
+      <p style={{
+        color: "#a7b6aa",
+        fontSize: 12,
+        marginTop: 7,
+        lineHeight: 1.6,
+      }}>
+        Explore available XHARP investment opportunities.
+        Select a package to get started.
+      </p>
+    </div>
+
+    {purchaseMessage && (
+      <div style={{
+        padding: 14,
+        marginBottom: 18,
+        borderRadius: 12,
+        background: "#18291d",
+        border: "1px solid #b9973d",
+        color: "#f1d982",
+        fontSize: 13,
+        fontWeight: 700,
+      }}>
+        {purchaseMessage}
+      </div>
+    )}
 
     {packagesList.length === 0 ? (
-      <p style={{ color: "#64748b" }}>
+      <div style={{
+        padding: 25,
+        textAlign: "center",
+        borderRadius: 16,
+        background: "#121b15",
+        border: "1px solid rgba(212,167,44,0.2)",
+        color: "#a7b6aa",
+      }}>
         No investment packages are currently available.
-      </p>
+      </div>
     ) : (
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-        gap: 20,
+        gridTemplateColumns: "repeat(auto-fit, minmax(245px, 1fr))",
+        gap: 18,
       }}>
         {packagesList.map((pkg) => (
           <div key={pkg.id} style={{
-            background: "white",
-            borderRadius: 12,
             overflow: "hidden",
-            border: "1px solid #e2e8f0",
+            borderRadius: 19,
+            background: "linear-gradient(145deg, #1c2b20, #0b120e)",
+            border: "1px solid rgba(212,167,44,0.4)",
+            boxShadow: "0 10px 22px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.06)",
           }}>
             {pkg.image_url ? (
               <img
@@ -1117,64 +1159,158 @@ return (
                   width: "100%",
                   height: 190,
                   objectFit: "cover",
+                  display: "block",
+                  borderBottom: "2px solid #a77b20",
                 }}
               />
             ) : (
               <div style={{
-                height: 190,
-                background: "#f1f5f9",
+                height: 170,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#64748b",
+                background: "radial-gradient(circle, #293c2b, #101812)",
+                color: "#d4b75e",
+                fontSize: 38,
               }}>
-                No package image
+                ◈
               </div>
             )}
 
-            <div style={{ padding: 20 }}>
-              <h4 style={{ fontSize: 19, color: "#172554" }}>
-                {pkg.package_name}
-              </h4>
+            <div style={{ padding: 19 }}>
+              <div style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 8,
+              }}>
+                <span style={{
+                  color: "#d5b75c",
+                  fontSize: 9,
+                  fontWeight: 900,
+                  letterSpacing: 2,
+                }}>
+                  XHARP PACKAGE
+                </span>
 
-              <p style={{ color: "#64748b", marginTop: 10 }}>
-                {pkg.description || "Investment package"}
-              </p>
+                <span style={{
+                  padding: "5px 9px",
+                  borderRadius: 20,
+                  background: "#173b27",
+                  color: "#65d99b",
+                  fontSize: 9,
+                  fontWeight: 900,
+                }}>
+                  AVAILABLE
+                </span>
+              </div>
 
               <h3 style={{
-                color: "#1d4ed8",
-                fontSize: 24,
-                marginTop: 15,
+                color: "#f3e3ad",
+                fontSize: 20,
+                fontWeight: 900,
+                marginTop: 13,
               }}>
-                GH₵ {Number(pkg.amount).toFixed(2)}
+                {pkg.package_name}
               </h3>
 
-              <p style={{ color: "#64748b", marginTop: 8 }}>
-                Duration: {pkg.duration_days} days
+              <p style={{
+                color: "#a7b6aa",
+                fontSize: 12,
+                lineHeight: 1.7,
+                marginTop: 9,
+                minHeight: 40,
+              }}>
+                {pkg.description || "Premium XHARP investment package."}
               </p>
-             <button
-  onClick={() => purchasePackage(pkg.id)}
-  disabled={purchaseLoading}
-  style={{
-    width: "100%",
-    marginTop: 18,
-    padding: "13px",
-    background: purchaseLoading ? "#94a3b8" : "#1d4ed8",
-    color: "white",
-    border: "none",
-    borderRadius: 8,
-    fontWeight: 700,
-    cursor: purchaseLoading ? "not-allowed" : "pointer",
-  }}
->
-  {purchaseLoading && purchasingPackageId === pkg.id
-    ? "Processing..."
-    : "Invest Now"}
-</button>
+
+              <div style={{
+                marginTop: 17,
+                padding: 15,
+                borderRadius: 13,
+                background: "linear-gradient(145deg, #263a2a, #111b14)",
+                border: "1px solid rgba(212,167,44,0.25)",
+              }}>
+                <p style={{
+                  color: "#a7b6aa",
+                  fontSize: 10,
+                  fontWeight: 800,
+                  letterSpacing: 1,
+                }}>
+                  INVESTMENT AMOUNT
+                </p>
+
+                <h2 style={{
+                  color: "#f0d477",
+                  fontSize: 26,
+                  fontWeight: 900,
+                  marginTop: 6,
+                  textShadow: "0 2px 8px rgba(0,0,0,0.5)",
+                }}>
+                  GH₵ {Number(pkg.amount).toFixed(2)}
+                </h2>
+              </div>
+
+              <div style={{
+                display: "flex",
+                justifyContent: "space-between",
+                marginTop: 15,
+                paddingBottom: 14,
+                borderBottom: "1px solid rgba(255,255,255,0.08)",
+              }}>
+                <span style={{ color: "#89988b", fontSize: 11 }}>
+                  Investment period
+                </span>
+
+                <strong style={{ color: "#e6d49a", fontSize: 12 }}>
+                  180 Days
+                </strong>
+              </div>
+
+              <div style={{
+                display: "flex",
+                justifyContent: "space-between",
+                marginTop: 12,
+              }}>
+                <span style={{ color: "#89988b", fontSize: 11 }}>
+                  Hourly rate
+                </span>
+
+                <strong style={{ color: "#62d69c", fontSize: 12 }}>
+                  1.5%
+                </strong>
+              </div>
+
+              <button
+                onClick={() => purchasePackage(pkg.id)}
+                disabled={purchaseLoading}
+                style={{
+                  width: "100%",
+                  marginTop: 21,
+                  padding: "15px 12px",
+                  background: purchaseLoading
+                    ? "#555d52"
+                    : "linear-gradient(145deg, #f9e49a, #c18b18, #80550b)",
+                  color: "#171006",
+                  border: "1px solid #f3d77c",
+                  borderRadius: 12,
+                  fontWeight: 900,
+                  fontSize: 12,
+                  letterSpacing: 1,
+                  boxShadow: purchaseLoading
+                    ? "none"
+                    : "0 5px 0 #654407, 0 8px 13px rgba(0,0,0,0.35)",
+                  cursor: purchaseLoading ? "not-allowed" : "pointer",
+                }}
+              >
+                {purchaseLoading && purchasingPackageId === pkg.id
+                  ? "PROCESSING..."
+                  : "INVEST NOW  →"}
+              </button>
             </div>
           </div>
         ))}
-             </div>
+      </div>
     )}
   </>
 )}
