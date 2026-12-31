@@ -789,79 +789,150 @@ async function togglePackageStatus(pkg: InvestmentPackage) {
           </section>
         )}
 
-        {activeTab === "Investors" && (
-          <section style={{
-            background: "white",
-            padding: 20,
-            borderRadius: 12,
-            border: "1px solid #e2e8f0",
-          }}>
-            <h3 style={{ color: "#172554", fontSize: 21, marginBottom: 18 }}>
-              Registered Investors ({investors.length})
-            </h3>
+         
+{activeTab === "Investors" && (
+  <section style={{
+    background: "linear-gradient(145deg, #17231b, #0a100d)",
+    padding: 22,
+    borderRadius: 16,
+    border: "1px solid rgba(212,175,55,0.25)",
+    boxShadow: "0 8px 20px rgba(0,0,0,0.25)",
+  }}>
+    <div style={{
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center",
+      flexWrap: "wrap",
+      gap: 12,
+      marginBottom: 20,
+    }}>
+      <div>
+        <h3 style={{ color: "#e8c76a", fontSize: 21 }}>
+          Investor Management
+        </h3>
+        <p style={{ color: "#9ca99f", fontSize: 12, marginTop: 6 }}>
+          View registered investors and their wallet balances.
+        </p>
+      </div>
 
-            {investors.length === 0 ? (
-              <p style={{ color: "#64748b" }}>No investors found.</p>
-            ) : (
-              <div style={{ overflowX: "auto" }}>
-                <table style={{
-                  width: "100%",
-                  borderCollapse: "collapse",
-                  minWidth: 750,
-                  textAlign: "left",
+      <div style={{
+        background: "#26372b",
+        padding: "10px 16px",
+        borderRadius: 9,
+        color: "#e8c76a",
+        fontWeight: 900,
+      }}>
+        {investors.length} INVESTORS
+      </div>
+    </div>
+
+    {investors.length === 0 ? (
+      <p style={{ color: "#a7b5aa" }}>No investors found.</p>
+    ) : (
+      <div style={{ overflowX: "auto" }}>
+        <table style={{
+          width: "100%",
+          borderCollapse: "collapse",
+          minWidth: 750,
+          textAlign: "left",
+        }}>
+          <thead>
+            <tr style={{ background: "#26372b" }}>
+              {[
+                "Investor",
+                "Email",
+                "Phone",
+                "Wallet Balance",
+                "Registration Date",
+                "Profile",
+              ].map((heading) => (
+                <th key={heading} style={{
+                  padding: 13,
+                  color: "#e8c76a",
+                  fontSize: 12,
+                  whiteSpace: "nowrap",
                 }}>
-                  <thead>
-                    <tr style={{ background: "#f8fafc" }}>
-                      {["Name", "Email", "Phone", "Deposit Wallet", "Promo Wallet", "Withdrawable", "Joined"].map((heading) => (
-                        <th key={heading} style={{
-                          padding: 12,
-                          borderBottom: "1px solid #e2e8f0",
-                          color: "#475569",
-                          fontSize: 13,
-                        }}>
-                          {heading}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {investors.map((investor) => (
-                      <tr key={investor.id}>
-                        <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
-                           <button
-  onClick={() => router.push(`/admin/investors/${investor.id}`)}
-  style={{
-    border: "none",
-    background: "transparent",
-    color: "#1d4ed8",
-    fontWeight: 600,
-    cursor: "pointer",
-    padding: 0,
-  }}
->
-  {investor.full_name}
-</button>
-                        </td>
-                        <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
-                          {investor.email || "—"}
-                        </td>
-                        <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
-                          {investor.phone || "—"}
-                        </td>
-                        <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
-                          GH₵ {investor.balance.toFixed(2)}
-                        </td>
-                        <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
-                          {new Date(investor.created_at).toLocaleDateString()}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </section>
-        )}
+                  {heading}
+                </th>
+              ))}
+            </tr>
+          </thead>
+
+          <tbody>
+            {investors.map((investor) => (
+              <tr key={investor.id}>
+                <td style={{
+                  padding: 13,
+                  color: "#f8fafc",
+                  borderBottom: "1px solid #29362d",
+                  fontWeight: 800,
+                }}>
+                  {investor.full_name}
+                </td>
+
+                <td style={{
+                  padding: 13,
+                  color: "#cbd5d0",
+                  borderBottom: "1px solid #29362d",
+                }}>
+                  {investor.email || "—"}
+                </td>
+
+                <td style={{
+                  padding: 13,
+                  color: "#cbd5d0",
+                  borderBottom: "1px solid #29362d",
+                }}>
+                  {investor.phone || "—"}
+                </td>
+
+                <td style={{
+                  padding: 13,
+                  color: "#e8c76a",
+                  borderBottom: "1px solid #29362d",
+                  fontWeight: 900,
+                }}>
+                  GH₵ {investor.balance.toFixed(2)}
+                </td>
+
+                <td style={{
+                  padding: 13,
+                  color: "#cbd5d0",
+                  borderBottom: "1px solid #29362d",
+                }}>
+                  {new Date(investor.created_at).toLocaleDateString()}
+                </td>
+
+                <td style={{
+                  padding: 13,
+                  borderBottom: "1px solid #29362d",
+                }}>
+                  <button
+                    onClick={() =>
+                      router.push(`/admin/investors/${investor.id}`)
+                    }
+                    style={{
+                      padding: "9px 13px",
+                      background: "linear-gradient(145deg, #d9b85d, #96701f)",
+                      color: "#17130a",
+                      border: "none",
+                      borderRadius: 8,
+                      fontWeight: 900,
+                      cursor: "pointer",
+                      boxShadow: "0 3px 0 #614716",
+                    }}
+                  >
+                    VIEW PROFILE
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+)}
 
         
 {activeTab === "Deposits" && (
