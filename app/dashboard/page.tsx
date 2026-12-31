@@ -463,15 +463,7 @@ async function submitDeposit() {
     + DEPOSIT
   </button>
 </header>
-       {activeTab === "Overview" && (
-  <>
-       <h2 style={{
-  fontSize: 19,
-  color: "#1e293b",
-  fontWeight: 700,
-}}>
-     </>
-)}
+        
             
 {activeTab === "Overview" ? (
   <section>
