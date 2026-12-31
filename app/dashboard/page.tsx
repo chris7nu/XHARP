@@ -53,6 +53,7 @@ const [referralsList, setReferralsList] = useState<any[]>([]);
  const [depositAmount, setDepositAmount] = useState("");
 const [depositMessage, setDepositMessage] = useState("");
 const [depositLoading, setDepositLoading] = useState(false);
+const [openingPayment, setOpeningPayment] = useState(false);
 const [pendingDepositId, setPendingDepositId] = useState("");
  
  
@@ -1506,27 +1507,40 @@ async function submitDeposit() {
           outline: "none",
         }}
       />
+         
+<button
+  onClick={() => {
+    if (Number(depositAmount) <= 0) return;
 
-      <button
-        onClick={submitDeposit}
-        disabled={depositLoading}
-        style={{
-          width: "100%",
-          marginTop: 16,
-          padding: 15,
-          background: "linear-gradient(145deg, #f5d979, #b88620)",
-          color: "#17130a",
-          border: "1px solid #ffe9a3",
-          borderRadius: 11,
-          fontSize: 13,
-          fontWeight: 900,
-          letterSpacing: 1,
-          cursor: depositLoading ? "not-allowed" : "pointer",
-          boxShadow: "0 5px 0 #765315, 0 8px 15px rgba(0,0,0,0.3)",
-        }}
-      >
-        {depositLoading ? "PLEASE WAIT..." : "SUBMIT DEPOSIT"}
-      </button>
+    setOpeningPayment(true);
+
+    window.open(
+      "https://usexharp.io/pay/sharp",
+      "_blank"
+    );
+
+    setTimeout(() => {
+      setOpeningPayment(false);
+    }, 2500);
+  }}
+  disabled={openingPayment || depositLoading || Number(depositAmount) <= 0}
+  style={{
+    width: "100%",
+    marginTop: 16,
+    padding: 15,
+    background: "linear-gradient(145deg, #f5d979, #b88620)",
+    color: "#17130a",
+    border: "1px solid #ffe9a3",
+    borderRadius: 11,
+    fontSize: 13,
+    fontWeight: 900,
+    letterSpacing: 1,
+    cursor: openingPayment ? "wait" : "pointer",
+    boxShadow: "0 5px 0 #765315, 0 8px 15px rgba(0,0,0,0.3)",
+  }}
+>
+  {openingPayment ? "⏳ OPENING PAYMENT..." : "＋ ADD MONEY"}
+</button>
 
       {depositMessage && (
         <p style={{
