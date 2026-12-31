@@ -1515,27 +1515,7 @@ async function submitDeposit() {
   marginTop: 16,
   marginBottom: 8,
 }}>
-  Payment Reference
-</label>
-
-<input
-  type="text"
-  value={paymentReference}
-  onChange={(e) => setPaymentReference(e.target.value)}
-  placeholder="Enter your payment reference"
-  style={{
-    width: "100%",
-    padding: 14,
-    boxSizing: "border-box",
-    background: "#101a13",
-    color: "white",
-    border: "1px solid #536b56",
-    borderRadius: 10,
-    fontSize: 15,
-    outline: "none",
-  }}
-/>
-            
+   
 <button
     onClick={async () => {
   if (Number(depositAmount) <= 0) {
