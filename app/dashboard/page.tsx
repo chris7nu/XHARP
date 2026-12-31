@@ -1453,136 +1453,128 @@ async function submitDeposit() {
       </p>
     </div>
 
-    {/* Deposit card */}
-    <div style={{
-      padding: 22,
-      borderRadius: 18,
-      background: "linear-gradient(145deg, #17251b, #0b100d)",
-      border: "1px solid rgba(212,175,55,0.25)",
-      boxShadow: "0 8px 22px rgba(0,0,0,0.3)",
-    }}>
-      <h3 style={{
-        color: "#f2d477",
-        fontSize: 19,
-        fontWeight: 900,
-      }}>
-        ＋ Add Money
-      </h3>
-
-      <p style={{
-        color: "#aab7ac",
-        fontSize: 12,
-        marginTop: 8,
-        lineHeight: 1.6,
-      }}>
-        Enter the amount you have paid and submit your payment details for admin verification.
-      </p>
-
-      <label style={{
-        display: "block",
-        color: "#d7dfd7",
-        fontSize: 12,
-        fontWeight: 700,
-        marginTop: 20,
-        marginBottom: 8,
-      }}>
-        Deposit Amount (GH₵)
-      </label>
-
-      <input
-        type="number"
-        min="1"
-        step="0.01"
-        value={depositAmount}
-        onChange={(e) => setDepositAmount(e.target.value)}
-        placeholder="Enter amount"
-        style={{
-          width: "100%",
-          padding: 14,
-          boxSizing: "border-box",
-          background: "#101a13",
-          color: "white",
-          border: "1px solid #536b56",
-          borderRadius: 10,
-          fontSize: 15,
-          outline: "none",
-        }}
-      /><label style={{
-  display: "block",
-  color: "#d7dfd7",
-  fontSize: 12,
-  fontWeight: 700,
-  marginTop: 16,
-  marginBottom: 8,
+     {/* Deposit card */}
+<div style={{
+  padding: 22,
+  borderRadius: 18,
+  background: "linear-gradient(145deg, #17251b, #0b100d)",
+  border: "1px solid rgba(212,175,55,0.25)",
+  boxShadow: "0 8px 22px rgba(0,0,0,0.3)",
 }}>
-   
-<button
-    onClick={async () => {
-  if (Number(depositAmount) <= 0) {
-    alert("Enter a valid deposit amount.");
-    return;
-  }
-
-  const paymentWindow = window.open(
-    "https://usexharp.io/pay/sharp",
-    "_blank"
-  );
-
-  if (!paymentWindow) {
-    alert("Please allow pop-ups to open the payment page.");
-    return;
-  }
-
-  setDepositLoading(true);
-  setDepositMessage("");
-
-  const { error } = await supabase.rpc(
-    "submit_xharp_deposit",
-    {
-      p_amount: Number(depositAmount),
-    }
-  );
-
-  setDepositLoading(false);
-
-  if (error) {
-    setDepositMessage(error.message);
-    return;
-  }
-
-  setDepositMessage("Payment request recorded. Awaiting admin verification.");
-  setDepositAmount("");
-}}
-disabled={depositLoading || Number(depositAmount) <= 0}
-  style={{
-    width: "100%",
-    marginTop: 16,
-    padding: 15,
-    background: "linear-gradient(145deg, #f5d979, #b88620)",
-    color: "#17130a",
-    border: "1px solid #ffe9a3",
-    borderRadius: 11,
-    fontSize: 13,
+  <h3 style={{
+    color: "#f2d477",
+    fontSize: 19,
     fontWeight: 900,
-    letterSpacing: 1,
-    cursor: openingPayment ? "wait" : "pointer",
-    boxShadow: "0 5px 0 #765315, 0 8px 15px rgba(0,0,0,0.3)",
-  }}
->
-  {openingPayment ? "⏳ OPENING PAYMENT..." : "＋ ADD MONEY"}
-</button>
+  }}>
+    ＋ Add Money
+  </h3>
 
-      {depositMessage && (
-        <p style={{
-          marginTop: 13,
-          color: "#f2d477",
-          fontSize: 13,
-        }}>
-          {depositMessage}
-        </p>
-      )}
-    </div>
+  <p style={{
+    color: "#aab7ac",
+    fontSize: 12,
+    marginTop: 8,
+    lineHeight: 1.6,
+  }}>
+    Enter your deposit amount and proceed to make payment.
+  </p>
 
+  <label style={{
+    display: "block",
+    color: "#d7dfd7",
+    fontSize: 12,
+    fontWeight: 700,
+    marginTop: 20,
+    marginBottom: 8,
+  }}>
+    Deposit Amount (GH₵)
+  </label>
+
+  <input
+    type="number"
+    min="1"
+    step="0.01"
+    value={depositAmount}
+    onChange={(e) => setDepositAmount(e.target.value)}
+    placeholder="Enter amount"
+    style={{
+      width: "100%",
+      padding: 14,
+      boxSizing: "border-box",
+      background: "#101a13",
+      color: "white",
+      border: "1px solid #536b56",
+      borderRadius: 10,
+      fontSize: 15,
+      outline: "none",
+    }}
+  />
+
+  <button
+    onClick={async () => {
+      if (Number(depositAmount) <= 0) {
+        alert("Enter a valid deposit amount.");
+        return;
+      }
+
+      const paymentWindow = window.open(
+        "https://usexharp.io/pay/sharp",
+        "_blank"
+      );
+
+      if (!paymentWindow) {
+        alert("Please allow pop-ups to open the payment page.");
+        return;
+      }
+
+      setDepositLoading(true);
+      setDepositMessage("");
+
+      const { error } = await supabase.rpc(
+        "submit_xharp_deposit",
+        {
+          p_amount: Number(depositAmount),
+        }
+      );
+
+      setDepositLoading(false);
+
+      if (error) {
+        setDepositMessage(error.message);
+        return;
+      }
+
+      setDepositMessage("Payment request recorded. Awaiting admin verification.");
+      setDepositAmount("");
+    }}
+    disabled={depositLoading || Number(depositAmount) <= 0}
+    style={{
+      width: "100%",
+      marginTop: 16,
+      padding: 15,
+      background: "linear-gradient(145deg, #f5d979, #b88620)",
+      color: "#17130a",
+      border: "1px solid #ffe9a3",
+      borderRadius: 11,
+      fontSize: 13,
+      fontWeight: 900,
+      letterSpacing: 1,
+      cursor: depositLoading ? "wait" : "pointer",
+      boxShadow: "0 5px 0 #765315, 0 8px 15px rgba(0,0,0,0.3)",
+    }}
+  >
+    {depositLoading ? "⏳ PROCESSING..." : "＋ ADD MONEY"}
+  </button>
+
+  {depositMessage && (
+    <p style={{
+      marginTop: 13,
+      color: "#f2d477",
+      fontSize: 13,
+    }}>
+      {depositMessage}
+    </p>
+  )}
+</div>
     {/* Withdrawal card */}
     <div style={{
       padding: 22,
