@@ -442,6 +442,8 @@ async function submitDeposit() {
 }}>
   Here's an overview of your XHARP account.
 </p>
+     </>
+)}
          
        {activeTab === "Overview" && (
   <a
