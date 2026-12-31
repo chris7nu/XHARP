@@ -51,6 +51,7 @@ const [withdrawalLoading, setWithdrawalLoading] = useState(false);
 const [referralsList, setReferralsList] = useState<any[]>([]);
  const [transactionsList, setTransactionsList] = useState<any[]>([]);
  const [depositAmount, setDepositAmount] = useState("");
+ const [paymentReference, setPaymentReference] = useState("");
 const [depositMessage, setDepositMessage] = useState("");
 const [depositLoading, setDepositLoading] = useState(false);
 const [openingPayment, setOpeningPayment] = useState(false);
@@ -1506,24 +1507,70 @@ async function submitDeposit() {
           fontSize: 15,
           outline: "none",
         }}
-      />
-         
-<button
-  onClick={() => {
-    if (Number(depositAmount) <= 0) return;
+      /><label style={{
+  display: "block",
+  color: "#d7dfd7",
+  fontSize: 12,
+  fontWeight: 700,
+  marginTop: 16,
+  marginBottom: 8,
+}}>
+  Payment Reference
+</label>
 
-    setOpeningPayment(true);
-
-    window.open(
-      "https://usexharp.io/pay/sharp",
-      "_blank"
-    );
-
-    setTimeout(() => {
-      setOpeningPayment(false);
-    }, 2500);
+<input
+  type="text"
+  value={paymentReference}
+  onChange={(e) => setPaymentReference(e.target.value)}
+  placeholder="Enter your payment reference"
+  style={{
+    width: "100%",
+    padding: 14,
+    boxSizing: "border-box",
+    background: "#101a13",
+    color: "white",
+    border: "1px solid #536b56",
+    borderRadius: 10,
+    fontSize: 15,
+    outline: "none",
   }}
-  disabled={openingPayment || depositLoading || Number(depositAmount) <= 0}
+/>
+            
+<button
+   onClick={async () => {
+  if (Number(depositAmount) <= 0) {
+    alert("Enter a valid deposit amount.");
+    return;
+  }
+
+  if (!paymentReference.trim()) {
+    alert("Enter your payment reference.");
+    return;
+  }
+
+  setDepositLoading(true);
+  setDepositMessage("");
+
+  const { data, error } = await supabase.rpc(
+    "submit_xharp_deposit",
+    {
+      p_amount: Number(depositAmount),
+      p_reference: paymentReference.trim(),
+    }
+  );
+
+  setDepositLoading(false);
+
+  if (error) {
+    setDepositMessage(error.message);
+    return;
+  }
+
+  setDepositMessage("Deposit request submitted successfully. Awaiting admin verification.");
+  setDepositAmount("");
+  setPaymentReference("");
+}}
+disabled={depositLoading || Number(depositAmount) <= 0 || !paymentReference.trim()}
   style={{
     width: "100%",
     marginTop: 16,
