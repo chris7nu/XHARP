@@ -96,17 +96,18 @@ const [processingWithdrawal, setProcessingWithdrawal] = useState("");
     investments: 0,
   });
 
-  const menu = [
-    "Overview",
-    "Investors",
-    "Deposits",
-    "Withdrawals",
-    "Investments",
-    "Packages",
-    "Referrals",
-    "Transactions",
-    "Notifications",
-  ];
+   const menu = [
+  "Overview",
+  "Investors",
+  "Deposits",
+  "Withdrawals",
+  "Investments",
+  "Packages",
+  "Referrals",
+  "Transactions",
+  "Notifications",
+  "Settings",
+];
 
   useEffect(() => {
     async function loadAdminData() {
@@ -583,33 +584,185 @@ async function togglePackageStatus(pkg: InvestmentPackage) {
         </p>
 
         <nav style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 9,
-          marginTop: 25,
-          marginBottom: 25,
-        }}>
-          {menu.map((item) => (
-            <button
-              key={item}
-              onClick={() => setActiveTab(item)}
-              style={{
-                padding: "12px 16px",
-                border: "none",
-                borderRadius: 8,
-                background: activeTab === item ? "#1d4ed8" : "white",
-                color: activeTab === item ? "white" : "#334155",
-                cursor: "pointer",
-                fontWeight: 600,
-              }}
-            >
-              {item}
-            </button>
-          ))}
-        </nav>
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(135px, 1fr))",
+  gap: 12,
+  marginTop: 25,
+  marginBottom: 28,
+}}>
+  {menu.map((item) => (
+    <button
+      key={item}
+      onClick={() => setActiveTab(item)}
+      style={{
+        padding: "15px 10px",
+        border: activeTab === item
+          ? "1px solid #e5c46b"
+          : "1px solid rgba(255,255,255,0.09)",
+        borderRadius: 12,
+        background: activeTab === item
+          ? "linear-gradient(145deg, #c9a64c, #80601e)"
+          : "linear-gradient(145deg, #18231d, #0a100d)",
+        color: activeTab === item ? "#160f05" : "#d1d5db",
+        cursor: "pointer",
+        fontWeight: 900,
+        fontSize: 12,
+        letterSpacing: 0.7,
+        boxShadow: activeTab === item
+          ? "0 5px 0 #614716, 0 9px 16px rgba(0,0,0,0.3)"
+          : "0 4px 0 #050806, 0 7px 12px rgba(0,0,0,0.25)",
+        transition: "0.2s",
+      }}
+    >
+      {item.toUpperCase()}
+    </button>
+  ))}
+</nav>
 
-        <PushNotificationSetup />
+{activeTab === "Overview" && (
+  <section style={{ display: "grid", gap: 22 }}>
 
+    <div style={{
+      background: "linear-gradient(145deg, #17271d, #080d0a)",
+      border: "1px solid rgba(212,175,55,0.35)",
+      borderRadius: 18,
+      padding: 25,
+      boxShadow: "0 10px 25px rgba(0,0,0,0.3)",
+    }}>
+      <p style={{
+        color: "#d4af37",
+        fontSize: 11,
+        fontWeight: 900,
+        letterSpacing: 2,
+      }}>
+        XHARP CONTROL CENTRE
+      </p>
+
+      <h2 style={{
+        color: "#f8fafc",
+        fontSize: 25,
+        marginTop: 10,
+      }}>
+        Administration Overview
+      </h2>
+
+      <p style={{
+        color: "#a7b5aa",
+        fontSize: 13,
+        marginTop: 8,
+        lineHeight: 1.7,
+      }}>
+        Monitor investors, manage financial activities and control
+        the XHARP investment platform.
+      </p>
+    </div>
+
+    <div style={{
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+      gap: 16,
+    }}>
+      {[
+        {
+          title: "TOTAL INVESTORS",
+          value: stats.investors,
+          icon: "👥",
+        },
+        {
+          title: "PENDING DEPOSITS",
+          value: stats.deposits,
+          icon: "💰",
+        },
+        {
+          title: "PENDING WITHDRAWALS",
+          value: stats.withdrawals,
+          icon: "🏦",
+        },
+        {
+          title: "ACTIVE INVESTMENTS",
+          value: stats.investments,
+          icon: "📈",
+        },
+      ].map((card) => (
+        <div
+          key={card.title}
+          style={{
+            background: "linear-gradient(145deg, #19251e, #0b110d)",
+            border: "1px solid rgba(212,175,55,0.2)",
+            borderRadius: 15,
+            padding: 22,
+            boxShadow: "0 7px 0 #050806, 0 12px 20px rgba(0,0,0,0.25)",
+          }}
+        >
+          <div style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}>
+            <span style={{ color: "#a8b5aa", fontSize: 11, fontWeight: 800 }}>
+              {card.title}
+            </span>
+
+            <span style={{ fontSize: 23 }}>
+              {card.icon}
+            </span>
+          </div>
+
+          <h3 style={{
+            color: "#e8c76a",
+            fontSize: 32,
+            marginTop: 17,
+            fontWeight: 900,
+          }}>
+            {card.value}
+          </h3>
+        </div>
+      ))}
+    </div>
+
+    <div style={{
+      background: "linear-gradient(145deg, #18231d, #0a100d)",
+      border: "1px solid rgba(255,255,255,0.08)",
+      borderRadius: 15,
+      padding: 22,
+    }}>
+      <h3 style={{
+        color: "#e8c76a",
+        fontSize: 17,
+        marginBottom: 16,
+      }}>
+        QUICK ADMIN ACCESS
+      </h3>
+
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
+        gap: 12,
+      }}>
+        {["Deposits", "Withdrawals", "Investors", "Packages"].map((item) => (
+          <button
+            key={item}
+            onClick={() => setActiveTab(item)}
+            style={{
+              padding: 14,
+              borderRadius: 10,
+              border: "1px solid rgba(212,175,55,0.25)",
+              background: "#111b15",
+              color: "#f1d78c",
+              fontWeight: 800,
+              cursor: "pointer",
+            }}
+          >
+            MANAGE {item.toUpperCase()}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <PushNotificationSetup />
+
+  </section>
+)}
         {activeTab === "Overview" && (
           <section style={{
             display: "grid",
