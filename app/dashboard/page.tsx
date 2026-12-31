@@ -424,36 +424,7 @@ async function submitDeposit() {
           alignItems: "center",
           marginBottom: 30,
         }}>
-          <div>
-  <h1 style={{
-    fontSize: 24,
-    color: "#172554",
-    fontWeight: 800,
-    letterSpacing: 1,
-  }}>
-    XHARP
-  </h1>
-
-  <p style={{
-    color: "#64748b",
-    fontSize: 12,
-    marginTop: 2,
-  }}>
-    Investor Dashboard
-  </p>
-</div>
-
-          <button onClick={logout} style={{
-            padding: "10px 18px",
-            border: "1px solid #ddd",
-            borderRadius: 8,
-            background: "white",
-            cursor: "pointer",
-          }}>
-            Logout
-          </button>
-        </header>
-
+           
        {activeTab === "Overview" && (
   <>
        <h2 style={{
