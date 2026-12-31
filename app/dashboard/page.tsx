@@ -1889,6 +1889,27 @@ async function submitDeposit() {
         </div>
       )}
     </div>
+   <button
+  onClick={async () => {
+    await supabase.auth.signOut();
+    router.replace("/login");
+  }}
+  style={{
+    justifySelf: "end",
+    padding: "9px 16px",
+    background: "linear-gradient(145deg, #351818, #180b0b)",
+    color: "#fca5a5",
+    border: "1px solid rgba(248,113,113,0.35)",
+    borderRadius: 9,
+    fontSize: 11,
+    fontWeight: 800,
+    letterSpacing: 1,
+    cursor: "pointer",
+    boxShadow: "0 3px 0 #100606",
+  }}
+>
+  ↪ LOGOUT
+</button>
 
   </section>
  
