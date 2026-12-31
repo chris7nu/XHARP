@@ -483,127 +483,263 @@ async function submitDeposit() {
      </>
 )}
          
-       {activeTab === "Overview" && (
-  <a
-    href="https://t.me/shoppainvestment"
-    target="_blank"
-    rel="noopener noreferrer"
-    style={{
-      display: "block",
-      margin: "18px 0 24px",
-      padding: "16px",
-      borderRadius: 14,
-      background: "linear-gradient(135deg, #229ED9, #0877B9)",
-      color: "#ffffff",
-      textAlign: "center",
-      textDecoration: "none",
-      fontWeight: 800,
-      fontSize: 14,
-      boxShadow: "0 5px 14px rgba(8,119,185,0.25)",
-    }}
-  >
-    ✈️ JOIN THE OFFICIAL XHARP TELEGRAM COMMUNITY
-  </a>
-)}
-       
-        {activeTab === "Overview" ? (
-          <section>
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
-              gap: 18,
-            }}>
-               {[
-                 [
-                  "Total Wallet Balance",
-                  `GH₵ ${(Number(purchaseBalance || 0) + Number(withdrawableBalance || 0)).toFixed(2)}`
-                 ],
-                 [
-                  "Active Investments",
-                   String(investmentsList.filter(i => i.status === "active").length)
-                 ],
-                 [
-                  "Accumulated Returns",
-                  `GH₵ ${investmentsList.reduce((sum, i) => sum + Number(i.dividends_paid || 0), 0).toFixed(2)}`
-                 ],
-                 [
-                  "Referral Earnings",
-                  `GH₵ ${referralsList.filter(r => r.status === "approved").reduce((sum, r) => sum + Number(r.commission_amount || 0), 0).toFixed(2)}`
-                 ],
-              ].map(([title, value]) => (
-                <div key={title} style={{
-                  background: "white",
-                  padding: 16,
-                  borderRadius: 14,
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
-                  border: "1px solid #e2e8f0",
-                }}>
-                  <p style={{ color: "#64748b", fontSize: 14 }}>{title}</p>
-                  <h3 style={{
-                    fontSize: 25,
-                    marginTop: 12,
-                    color: "#172554",
-                  }}>{value}</h3>
-                </div>
-              ))}
-            </div>
-
-            <div style={{
-              background: "white",
-              padding: 25,
-              borderRadius: 12,
-              marginTop: 22,
-              border: "1px solid #e2e8f0",
-            }}>
-              <h3 style={{ color: "#172554", fontSize: 19 }}>
-                Recent Activity
-              </h3>
-              {transactionsList.length === 0 ? (
-  <p style={{ color: "#64748b", marginTop: 12, fontSize: 13 }}>
-    No transactions yet. Your recent activities will appear here.
-  </p>
-) : (
-  <div style={{ display: "grid", gap: 12, marginTop: 16 }}>
-    {transactionsList.map((transaction) => (
-      <div key={transaction.id} style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        gap: 12,
-        padding: 12,
-        background: "#f8fafc",
-        borderRadius: 10,
-        border: "1px solid #e2e8f0",
+        
+{activeTab === "Overview" ? (
+  <section>
+    {/* WELCOME PANEL */}
+    <div style={{
+      padding: "26px 22px",
+      borderRadius: 22,
+      marginBottom: 22,
+      background: "linear-gradient(135deg, #17251b, #0b110d 65%, #26351f)",
+      border: "1px solid rgba(212,167,44,0.45)",
+      boxShadow: "0 12px 30px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08)",
+    }}>
+      <p style={{
+        color: "#c9a646",
+        fontSize: 11,
+        fontWeight: 800,
+        letterSpacing: 3,
+        marginBottom: 10,
       }}>
-        <div>
-          <strong style={{ color: "#172554", fontSize: 13 }}>
-            {transaction.description || transaction.transaction_type}
-          </strong>
-          <p style={{ color: "#64748b", fontSize: 11, marginTop: 5 }}>
-            {new Date(transaction.created_at).toLocaleString()}
-          </p>
-          <p style={{ color: "#64748b", fontSize: 11, marginTop: 3 }}>
-            {transaction.status}
-          </p>
-        </div>
+        YOUR INVESTMENT PORTFOLIO
+      </p>
 
-        <strong style={{
-          color: transaction.transaction_type === "withdrawal"
-            ? "#dc2626"
-            : "#16a34a",
-          fontSize: 14,
-          whiteSpace: "nowrap",
+      <h2 style={{
+        color: "#f5e4a6",
+        fontSize: 25,
+        fontWeight: 900,
+        letterSpacing: 0.5,
+        textShadow: "0 3px 8px rgba(0,0,0,0.6)",
+      }}>
+        Welcome, {name}
+      </h2>
+
+      <p style={{
+        color: "#a9b7aa",
+        fontSize: 13,
+        marginTop: 9,
+      }}>
+        Your XHARP investment journey starts here.
+      </p>
+
+      <button
+        onClick={() => setActiveTab("Packages")}
+        style={{
+          marginTop: 20,
+          padding: "12px 20px",
+          borderRadius: 12,
+          border: "1px solid #f3d77c",
+          background: "linear-gradient(145deg, #f9e49a, #c18b18, #80550b)",
+          color: "#171006",
+          fontWeight: 900,
+          fontSize: 12,
+          letterSpacing: 1,
+          boxShadow: "0 5px 0 #654407, 0 8px 15px rgba(0,0,0,0.3)",
+          cursor: "pointer",
+        }}
+      >
+        EXPLORE INVESTMENTS →
+      </button>
+    </div>
+
+    {/* FINANCIAL SUMMARY */}
+    <div style={{
+      display: "grid",
+      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+      gap: 13,
+    }}>
+      {[
+        {
+          title: "WALLET BALANCE",
+          value: `GH₵ ${(Number(purchaseBalance || 0) + Number(withdrawableBalance || 0)).toFixed(2)}`,
+          icon: "💰",
+          color: "#e7c45f",
+        },
+        {
+          title: "ACTIVE INVESTMENTS",
+          value: String(investmentsList.filter(i => i.status === "active").length),
+          icon: "📈",
+          color: "#55d69a",
+        },
+        {
+          title: "MATURED RETURNS",
+          value: `GH₵ ${investmentsList.filter(i => i.status === "matured").reduce((sum, i) => sum + Number(i.total_returns || 0), 0).toFixed(2)}`,
+          icon: "🏆",
+          color: "#e7c45f",
+        },
+        {
+          title: "REFERRAL EARNINGS",
+          value: `GH₵ ${referralsList.filter(r => r.status === "paid").reduce((sum, r) => sum + Number(r.commission_amount || 0), 0).toFixed(2)}`,
+          icon: "🤝",
+          color: "#55d69a",
+        },
+      ].map((item) => (
+        <div key={item.title} style={{
+          padding: "18px 14px",
+          minWidth: 0,
+          borderRadius: 17,
+          background: "linear-gradient(145deg, #1b2820, #0d1510)",
+          border: "1px solid rgba(212,167,44,0.25)",
+          boxShadow: "0 7px 16px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06)",
         }}>
-          GH₵ {Number(transaction.amount || 0).toFixed(2)}
-        </strong>
+          <div style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 5,
+          }}>
+            <span style={{ fontSize: 21 }}>{item.icon}</span>
+            <span style={{
+              color: "#78877b",
+              fontSize: 9,
+              fontWeight: 800,
+              letterSpacing: 0.6,
+              textAlign: "right",
+            }}>
+              {item.title}
+            </span>
+          </div>
+
+          <h3 style={{
+            color: item.color,
+            fontSize: 18,
+            fontWeight: 900,
+            marginTop: 16,
+            overflowWrap: "anywhere",
+            textShadow: "0 2px 5px rgba(0,0,0,0.5)",
+          }}>
+            {item.value}
+          </h3>
+        </div>
+      ))}
+    </div>
+
+    {/* QUICK ACTIONS */}
+    <div style={{
+      marginTop: 23,
+      padding: 19,
+      borderRadius: 18,
+      background: "linear-gradient(145deg, #19251c, #0c120e)",
+      border: "1px solid rgba(212,167,44,0.25)",
+      boxShadow: "0 8px 20px rgba(0,0,0,0.3)",
+    }}>
+      <h3 style={{
+        color: "#e8d18a",
+        fontSize: 15,
+        fontWeight: 900,
+        letterSpacing: 1,
+        marginBottom: 15,
+      }}>
+        QUICK ACTIONS
+      </h3>
+
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+        gap: 11,
+      }}>
+        {[
+          ["＋ Deposit Funds", "Wallet"],
+          ["↗ Investments", "Investments"],
+          ["◇ Investment Packages", "Packages"],
+          ["♧ Referrals", "Referrals"],
+        ].map(([label, tab]) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
+            style={{
+              padding: "15px 8px",
+              borderRadius: 12,
+              border: "1px solid rgba(212,167,44,0.35)",
+              background: "linear-gradient(145deg, #26372a, #111b14)",
+              color: "#e8d18a",
+              fontSize: 11,
+              fontWeight: 800,
+              boxShadow: "0 4px 0 #080d09, 0 6px 12px rgba(0,0,0,0.3)",
+              cursor: "pointer",
+            }}
+          >
+            {label}
+          </button>
+        ))}
       </div>
-    ))}
-  </div>
-)}
+    </div>
+
+    {/* RECENT ACTIVITY */}
+    <div style={{
+      marginTop: 23,
+      padding: 19,
+      borderRadius: 18,
+      background: "linear-gradient(145deg, #19251c, #0c120e)",
+      border: "1px solid rgba(212,167,44,0.25)",
+      boxShadow: "0 8px 20px rgba(0,0,0,0.3)",
+    }}>
+      <h3 style={{
+        color: "#e8d18a",
+        fontSize: 15,
+        fontWeight: 900,
+        letterSpacing: 1,
+      }}>
+        RECENT ACTIVITY
+      </h3>
+
+      {transactionsList.length === 0 ? (
+        <p style={{
+          color: "#8c9b8e",
+          marginTop: 15,
+          fontSize: 13,
+        }}>
+          No transactions yet. Your activities will appear here.
+        </p>
+      ) : (
+        <div style={{
+          display: "grid",
+          gap: 11,
+          marginTop: 16,
+        }}>
+          {transactionsList.map((transaction) => (
+            <div key={transaction.id} style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 10,
+              padding: 13,
+              borderRadius: 12,
+              background: "rgba(255,255,255,0.035)",
+              border: "1px solid rgba(255,255,255,0.07)",
+            }}>
+              <div style={{ minWidth: 0 }}>
+                <strong style={{
+                  color: "#e5e9e5",
+                  fontSize: 12,
+                }}>
+                  {transaction.description || transaction.transaction_type}
+                </strong>
+
+                <p style={{
+                  color: "#819084",
+                  fontSize: 10,
+                  marginTop: 5,
+                }}>
+                  {new Date(transaction.created_at).toLocaleString()}
+                </p>
+              </div>
+
+              <strong style={{
+                color: transaction.direction === "debit" ? "#ff8585" : "#62d69c",
+                fontSize: 13,
+                whiteSpace: "nowrap",
+              }}>
+                {transaction.direction === "debit" ? "−" : "+"} GH₵ {Number(transaction.amount || 0).toFixed(2)}
+              </strong>
             </div>
-          </section>
-         
- ) : activeTab === "Packages" || activeTab === "Investments" ? (
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+) : activeTab === "Packages" || activeTab === "Investments" ? (
   <section>
 {activeTab === "Investments" && (
   <>
