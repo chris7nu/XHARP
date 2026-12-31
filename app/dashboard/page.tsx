@@ -409,7 +409,7 @@ async function submitDeposit() {
   return (
     <main style={{
   minHeight: "100vh",
-  background: "#eef2f8",
+   background: "linear-gradient(145deg, #080d0b, #111b15, #050806)",
   padding: "16px",
   fontSize: 14,
 }}>
