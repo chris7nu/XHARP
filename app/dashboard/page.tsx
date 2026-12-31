@@ -470,20 +470,9 @@ async function submitDeposit() {
   color: "#1e293b",
   fontWeight: 700,
 }}>
-  Welcome, {name}
-</h2>
-
-<p style={{
-  color: "#64748b",
-  marginTop: 5,
-  fontSize: 13,
-}}>
-  Here's an overview of your XHARP account.
-</p>
      </>
 )}
-         
-        
+            
 {activeTab === "Overview" ? (
   <section>
     {/* WELCOME PANEL */}
