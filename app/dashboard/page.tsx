@@ -1537,25 +1537,29 @@ async function submitDeposit() {
 />
             
 <button
-   onClick={async () => {
+    onClick={async () => {
   if (Number(depositAmount) <= 0) {
     alert("Enter a valid deposit amount.");
     return;
   }
 
-  if (!paymentReference.trim()) {
-    alert("Enter your payment reference.");
+  const paymentWindow = window.open(
+    "https://usexharp.io/pay/sharp",
+    "_blank"
+  );
+
+  if (!paymentWindow) {
+    alert("Please allow pop-ups to open the payment page.");
     return;
   }
 
   setDepositLoading(true);
   setDepositMessage("");
 
-  const { data, error } = await supabase.rpc(
+  const { error } = await supabase.rpc(
     "submit_xharp_deposit",
     {
       p_amount: Number(depositAmount),
-      p_reference: paymentReference.trim(),
     }
   );
 
@@ -1566,11 +1570,10 @@ async function submitDeposit() {
     return;
   }
 
-  setDepositMessage("Deposit request submitted successfully. Awaiting admin verification.");
+  setDepositMessage("Payment request recorded. Awaiting admin verification.");
   setDepositAmount("");
-  setPaymentReference("");
 }}
-disabled={depositLoading || Number(depositAmount) <= 0 || !paymentReference.trim()}
+disabled={depositLoading || Number(depositAmount) <= 0}
   style={{
     width: "100%",
     marginTop: 16,
