@@ -223,7 +223,6 @@ const depositList: DepositRequest[] = (depositRecords.data ?? []).map(
       id: deposit.id,
       user_id: deposit.user_id,
       amount: Number(deposit.amount),
-      payment_method: deposit.payment_method,
       payment_reference: deposit.payment_reference,
       status: deposit.status,
       created_at: deposit.created_at,
@@ -960,7 +959,7 @@ async function togglePackageStatus(pkg: InvestmentPackage) {
         }}>
           <thead>
             <tr style={{ background: "#f8fafc" }}>
-              {["Investor", "Phone", "Amount", "Method", "Reference", "Status", "Date", "Actions"].map((heading) => (
+              {["Investor", "Phone", "Amount", "Reference", "Status", "Date", "Actions"].map((heading) => (
                 <th key={heading} style={{
                   padding: 12,
                   color: "#475569",
@@ -984,9 +983,6 @@ async function togglePackageStatus(pkg: InvestmentPackage) {
       </td>
       <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
         GH₵ {deposit.amount.toFixed(2)}
-      </td>
-      <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
-        {deposit.payment_method}
       </td>
       <td style={{ padding: 12, borderBottom: "1px solid #eee" }}>
         {deposit.payment_reference || "—"}
