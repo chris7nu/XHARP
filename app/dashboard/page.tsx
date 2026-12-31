@@ -418,13 +418,51 @@ async function submitDeposit() {
   margin: "auto",
   width: "100%",
 }}>
-        <header style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 30,
-        }}>
-           
+         <header style={{
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  marginBottom: 30,
+}}>
+  <div>
+    <h1 style={{
+      fontSize: 29,
+      fontWeight: 1000,
+      letterSpacing: 3,
+      color: "#d4a72c",
+      textShadow: "2px 3px 3px rgba(0,0,0,0.6)",
+    }}>
+      XHARP
+    </h1>
+    <p style={{
+      color: "#a7b6aa",
+      fontSize: 11,
+      fontWeight: 600,
+      letterSpacing: 2,
+      marginTop: 3,
+    }}>
+      PREMIUM INVESTMENT
+    </p>
+  </div>
+
+  <button
+    onClick={() => setActiveTab("Wallet")}
+    style={{
+      padding: "13px 22px",
+      border: "1px solid #f5d477",
+      borderRadius: 14,
+      background: "linear-gradient(145deg, #f9df83, #c18b18, #80550b)",
+      color: "#211600",
+      fontWeight: 900,
+      fontSize: 13,
+      letterSpacing: 1,
+      boxShadow: "0 5px 0 #684508, 0 8px 15px rgba(0,0,0,0.35)",
+      cursor: "pointer",
+    }}
+  >
+    + DEPOSIT
+  </button>
+</header>
        {activeTab === "Overview" && (
   <>
        <h2 style={{
