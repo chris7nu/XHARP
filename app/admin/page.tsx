@@ -19,7 +19,6 @@ type DepositRequest = {
   id: string;
   user_id: string;
   amount: number;
-  payment_method: string;
   payment_reference: string | null;
   status: string;
   created_at: string;
