@@ -1,4 +1,4 @@
-
+ 
 "use client";
 
 import { useEffect, useState } from "react";
@@ -14,9 +14,34 @@ type Investor = {
 };
 
 type Wallet = {
-  deposit_balance: number;
-  promotional_balance: number;
-  withdrawable_balance: number;
+  balance: number;
+};
+
+const panel: React.CSSProperties = {
+  background: "linear-gradient(145deg, #19251d, #0c130f)",
+  padding: 22,
+  borderRadius: 16,
+  border: "1px solid rgba(212,175,55,0.22)",
+  boxShadow: "0 8px 22px rgba(0,0,0,0.2)",
+  marginBottom: 22,
+};
+
+const th: React.CSSProperties = {
+  padding: 13,
+  textAlign: "left",
+  background: "#26372b",
+  color: "#e8c76a",
+  borderBottom: "1px solid #3b4b3e",
+  fontSize: 12,
+  whiteSpace: "nowrap",
+};
+
+const td: React.CSSProperties = {
+  padding: 13,
+  borderBottom: "1px solid #29362d",
+  color: "#d1d9d2",
+  fontSize: 13,
+  whiteSpace: "nowrap",
 };
 
 export default function InvestorProfilePage() {
@@ -45,7 +70,7 @@ export default function InvestorProfilePage() {
       }
 
       const { data: isAdmin, error: adminError } =
-        await supabase.rpc("is_shoppa_admin");
+        await supabase.rpc("is_xharp_admin");
 
       if (adminError || !isAdmin) {
         router.replace("/dashboard");
@@ -59,9 +84,9 @@ export default function InvestorProfilePage() {
           .single(),
 
         supabase.from("wallets")
-          .select("deposit_balance,promotional_balance,withdrawable_balance")
+          .select("balance")
           .eq("user_id", investorId)
-          .single(),
+          .maybeSingle(),
 
         supabase.from("investments")
           .select("*")
@@ -107,13 +132,11 @@ export default function InvestorProfilePage() {
       setReferrals(referralResult.data ?? []);
 
       const otherError =
+        walletResult.error ||
         investmentResult.error ||
         depositResult.error ||
         withdrawalResult.error ||
-        referralResult.error ||
-        (walletResult.error?.code !== "PGRST116"
-          ? walletResult.error
-          : null);
+        referralResult.error;
 
       if (otherError) {
         setError(otherError.message);
@@ -128,16 +151,18 @@ export default function InvestorProfilePage() {
   const money = (amount: number | string | null | undefined) =>
     `GH₵ ${Number(amount ?? 0).toFixed(2)}`;
 
-  const date = (value: string) =>
-    new Date(value).toLocaleDateString();
+  const date = (value: string | null | undefined) =>
+    value ? new Date(value).toLocaleDateString() : "—";
 
-  function sectionTitle(title: string, count: number) {
-    return (
-      <h2 style={{ color: "#172554", fontSize: 20, marginBottom: 15 }}>
-        {title} ({count})
-      </h2>
-    );
-  }
+  const sectionTitle = (title: string, count: number) => (
+    <h2 style={{
+      color: "#e8c76a",
+      fontSize: 18,
+      marginBottom: 16,
+    }}>
+      {title} ({count})
+    </h2>
+  );
 
   function historyTable(
     title: string,
@@ -149,10 +174,16 @@ export default function InvestorProfilePage() {
         {sectionTitle(title, rows.length)}
 
         {rows.length === 0 ? (
-          <p style={{ color: "#64748b" }}>No records available yet.</p>
+          <p style={{ color: "#9ca99f", fontSize: 13 }}>
+            No records available yet.
+          </p>
         ) : (
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 550 }}>
+            <table style={{
+              width: "100%",
+              borderCollapse: "collapse",
+              minWidth: 550,
+            }}>
               <thead>
                 <tr>
                   {columns.map((column) => (
@@ -162,6 +193,7 @@ export default function InvestorProfilePage() {
                   ))}
                 </tr>
               </thead>
+
               <tbody>
                 {rows.map((row, index) => (
                   <tr key={row.id ?? index}>
@@ -181,141 +213,207 @@ export default function InvestorProfilePage() {
   }
 
   if (loading) {
-    return <main style={{ padding: 30 }}>Loading investor profile...</main>;
-  }
-
-  if (error || !investor) {
     return (
-      <main style={{ padding: 30 }}>
-        <p style={{ color: "#dc2626" }}>
-          {error || "Investor profile not found."}
-        </p>
-        <button onClick={() => router.push("/admin")}>Back to Admin</button>
+      <main style={{
+        minHeight: "100vh",
+        background: "#0b100d",
+        color: "#e8c76a",
+        padding: 30,
+      }}>
+        Loading investor profile...
       </main>
     );
   }
 
-  const panel = {
-    background: "white",
-    padding: 22,
-    borderRadius: 12,
-    border: "1px solid #e2e8f0",
-    marginBottom: 22,
-  };
+  if (error || !investor) {
+    return (
+      <main style={{
+        minHeight: "100vh",
+        background: "#0b100d",
+        padding: 30,
+        color: "white",
+      }}>
+        <p style={{ color: "#f87171", marginBottom: 15 }}>
+          {error || "Investor profile not found."}
+        </p>
 
-  const th = {
-    padding: 12,
-    textAlign: "left" as const,
-    background: "#f8fafc",
-    color: "#475569",
-    borderBottom: "1px solid #e2e8f0",
-    fontSize: 13,
-  };
-
-  const td = {
-    padding: 12,
-    borderBottom: "1px solid #e2e8f0",
-    color: "#334155",
-    fontSize: 14,
-  };
+        <button onClick={() => router.push("/admin")}>
+          Back to Admin
+        </button>
+      </main>
+    );
+  }
 
   return (
-    <main style={{ minHeight: "100vh", background: "#f1f5f9", padding: 20 }}>
-      <div style={{ maxWidth: 1150, margin: "auto" }}>
+    <main style={{
+      minHeight: "100vh",
+      background: "radial-gradient(circle at top, #1d3022, #080d0a 65%)",
+      padding: 20,
+      color: "#f8fafc",
+    }}>
+      <div style={{ maxWidth: 1200, margin: "auto" }}>
+
         <button
           onClick={() => router.push("/admin")}
           style={{
-            padding: "11px 18px",
-            border: "none",
-            borderRadius: 8,
-            background: "#1d4ed8",
-            color: "white",
+            padding: "12px 18px",
+            border: "1px solid #8d702c",
+            borderRadius: 9,
+            background: "linear-gradient(145deg, #d9b85d, #96701f)",
+            color: "#17130a",
+            fontWeight: 900,
             cursor: "pointer",
             marginBottom: 22,
+            boxShadow: "0 4px 0 #614716",
           }}
         >
-          ← Back to Admin
+          ← BACK TO ADMIN
         </button>
 
-        <div style={panel}>
-          <h1 style={{ color: "#172554", fontSize: 26 }}>
-            Investor Profile
+        {/* INVESTOR DETAILS */}
+        <section style={panel}>
+          <p style={{
+            color: "#e8c76a",
+            fontSize: 11,
+            fontWeight: 900,
+            letterSpacing: 2,
+          }}>
+            XHARP INVESTOR MANAGEMENT
+          </p>
+
+          <h1 style={{
+            fontSize: 25,
+            marginTop: 12,
+            color: "#ffffff",
+          }}>
+            {investor.full_name}
           </h1>
 
-          <h2 style={{ marginTop: 20, fontSize: 22 }}>
-            {investor.full_name}
-          </h2>
-
-          <p style={{ color: "#64748b", marginTop: 8 }}>
-            {investor.email || "No email"}
+          <p style={{ color: "#a7b5aa", marginTop: 10 }}>
+            {investor.email || "No email registered"}
           </p>
 
-          <p style={{ color: "#64748b", marginTop: 5 }}>
-            {investor.phone || "No phone number"}
+          <p style={{ color: "#a7b5aa", marginTop: 6 }}>
+            {investor.phone || "No phone number registered"}
           </p>
 
-          <p style={{ color: "#64748b", marginTop: 5 }}>
+          <p style={{ color: "#a7b5aa", marginTop: 6 }}>
             Registered: {date(investor.created_at)}
           </p>
 
-          <p style={{ color: "#64748b", fontSize: 12, marginTop: 12 }}>
+          <p style={{
+            color: "#78877c",
+            fontSize: 11,
+            marginTop: 14,
+            wordBreak: "break-all",
+          }}>
             Investor ID: {investor.id}
           </p>
-        </div>
+        </section>
 
-        <h2 style={{ color: "#172554", marginBottom: 15 }}>
+        {/* WALLET */}
+        <h2 style={{
+          color: "#e8c76a",
+          marginBottom: 15,
+          fontSize: 19,
+        }}>
           Wallet Overview
         </h2>
 
         <div style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))",
+          gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))",
           gap: 15,
           marginBottom: 25,
         }}>
-          {[
-            ["Deposit Wallet", wallet?.deposit_balance],
-            ["Promotional Wallet", wallet?.promotional_balance],
-            ["Withdrawable Balance", wallet?.withdrawable_balance],
-          ].map(([title, amount]) => (
-            <div key={String(title)} style={panel}>
-              <p style={{ color: "#64748b" }}>{title}</p>
-              <h2 style={{ color: "#172554", fontSize: 24, marginTop: 12 }}>
-                {money(amount as number)}
-              </h2>
-            </div>
-          ))}
+          <div style={{
+            ...panel,
+            border: "1px solid rgba(212,175,55,0.45)",
+          }}>
+            <p style={{ color: "#a7b5aa", fontSize: 13 }}>
+              Available Wallet Balance
+            </p>
+
+            <h2 style={{
+              color: "#e8c76a",
+              fontSize: 27,
+              marginTop: 13,
+            }}>
+              {money(wallet?.balance)}
+            </h2>
+          </div>
+
+          <div style={panel}>
+            <p style={{ color: "#a7b5aa", fontSize: 13 }}>
+              Total Investments
+            </p>
+
+            <h2 style={{
+              color: "#4ade80",
+              fontSize: 27,
+              marginTop: 13,
+            }}>
+              {investments.length}
+            </h2>
+          </div>
+
+          <div style={panel}>
+            <p style={{ color: "#a7b5aa", fontSize: 13 }}>
+              Active Investments
+            </p>
+
+            <h2 style={{
+              color: "#4ade80",
+              fontSize: 27,
+              marginTop: 13,
+            }}>
+              {investments.filter(
+                (item) => item.status === "active"
+              ).length}
+            </h2>
+          </div>
         </div>
 
+        {/* INVESTMENTS */}
         {historyTable("Investment History", investments, [
           { label: "Package", value: r => r.package_name || "—" },
           { label: "Principal", value: r => money(r.principal) },
-          { label: "Status", value: r => r.status },
+          { label: "Hourly Rate", value: r => `${Number(r.hourly_rate ?? 0) * 100}%` },
+          { label: "Duration", value: r => `${Number(r.duration_hours ?? 0)} hours` },
+          { label: "Total Returns", value: r => money(r.total_returns) },
+          { label: "Total Payout", value: r => money(r.total_payout) },
+          { label: "Status", value: r => r.status || "—" },
           { label: "Start Date", value: r => date(r.start_date || r.created_at) },
-          { label: "Maturity", value: r => r.maturity_date ? date(r.maturity_date) : "—" },
+          { label: "Maturity", value: r => date(r.maturity_date) },
         ])}
 
+        {/* DEPOSITS */}
         {historyTable("Deposit History", deposits, [
           { label: "Amount", value: r => money(r.amount) },
-          { label: "Method", value: r => r.payment_method || "—" },
-          { label: "Status", value: r => r.status },
+          { label: "Payment Reference", value: r => r.payment_reference || "—" },
+          { label: "Status", value: r => r.status || "—" },
           { label: "Date", value: r => date(r.created_at) },
         ])}
 
+        {/* WITHDRAWALS */}
         {historyTable("Withdrawal History", withdrawals, [
           { label: "Requested", value: r => money(r.requested_amount) },
           { label: "Fee", value: r => money(r.fee_amount) },
           { label: "Net Amount", value: r => money(r.net_amount) },
-          { label: "Status", value: r => r.status },
+          { label: "Status", value: r => r.status || "—" },
           { label: "Date", value: r => date(r.created_at) },
         ])}
 
+        {/* REFERRALS */}
         {historyTable("Referral Activity", referrals, [
-          { label: "Referred Investor ID", value: r => r.referred_user_id },
+          { label: "Referred Investor ID", value: r => r.referred_user_id || "—" },
+          { label: "First Investment", value: r => money(r.first_investment_amount) },
+          { label: "Commission Rate", value: r => `${Number(r.commission_rate ?? 0) * 100}%` },
           { label: "Commission", value: r => money(r.commission_amount) },
-          { label: "Status", value: r => r.status },
+          { label: "Status", value: r => r.status || "—" },
           { label: "Date", value: r => date(r.created_at) },
         ])}
+
       </div>
     </main>
   );
