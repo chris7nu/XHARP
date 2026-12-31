@@ -1728,127 +1728,199 @@ async function submitDeposit() {
   )}
 </div>
   </section>
- ) : activeTab === "Referrals" ? (
-  <section style={{ display: "grid", gap: 18 }}>
+ 
+) : activeTab === "Referrals" ? (
+  <section style={{
+    display: "grid",
+    gap: 20,
+  }}>
 
-    {/* Referral link card */}
+    {/* Premium referral card */}
     <div style={{
-      background: "linear-gradient(135deg, #1769e0, #123b91)",
-      padding: 24,
-      borderRadius: 16,
-      color: "white",
+      background: "linear-gradient(145deg, #17271d, #080d0a)",
+      padding: 25,
+      borderRadius: 20,
+      border: "1px solid rgba(212,175,55,0.45)",
+      boxShadow: "0 12px 30px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.08)",
+      color: "#fff",
     }}>
-      <h3 style={{ fontSize: 21, marginBottom: 8 }}>
+      <p style={{
+        color: "#d4af37",
+        fontSize: 11,
+        fontWeight: 800,
+        letterSpacing: 2,
+      }}>
+        XHARP REWARDS
+      </p>
+
+      <h3 style={{
+        fontSize: 24,
+        fontWeight: 900,
+        marginTop: 10,
+      }}>
         Invite & Earn
       </h3>
 
-      <p style={{ fontSize: 13, opacity: 0.9 }}>
-        Earn 25% of the first successful investment made by each person you refer.
-      </p>
-
-      <p style={{ marginTop: 22, fontSize: 12, opacity: 0.8 }}>
-        YOUR REFERRAL CODE
-      </p>
-
-      <h2 style={{
-        fontSize: 25,
-        letterSpacing: 2,
-        marginTop: 5,
+      <p style={{
+        color: "#cbd5c5",
+        fontSize: 13,
+        marginTop: 9,
+        lineHeight: 1.7,
       }}>
-        {referralCode || "Loading..."}
-      </h2>
+        Earn 20% commission when someone you refer makes their first successful investment.
+      </p>
 
-      <button
-        onClick={() => {
-          const link =
-            `${window.location.origin}/register?ref=${encodeURIComponent(referralCode)}`;
+      <div style={{
+        marginTop: 24,
+        padding: 17,
+        borderRadius: 14,
+        background: "linear-gradient(135deg, #263b2b, #111b14)",
+        border: "1px solid rgba(212,175,55,0.3)",
+      }}>
+        <p style={{
+          color: "#c4b477",
+          fontSize: 11,
+          letterSpacing: 1.5,
+        }}>
+          YOUR REFERRAL CODE
+        </p>
 
-          navigator.clipboard.writeText(link);
-          alert("Referral link copied!");
-        }}
-        disabled={!referralCode}
-        style={{
-          marginTop: 18,
-          padding: "12px 20px",
-          background: "#D4AF37",
-          color: "#172554",
-          border: "none",
-          borderRadius: 9,
-          fontWeight: 800,
-          cursor: "pointer",
-        }}
-      >
-        COPY REFERRAL LINK
-      </button>
+        <h2 style={{
+          color: "#f2d477",
+          fontSize: 27,
+          fontWeight: 900,
+          letterSpacing: 3,
+          marginTop: 8,
+        }}>
+          {referralCode || "Loading..."}
+        </h2>
+
+        <button
+          onClick={() => {
+            const link =
+              `${window.location.origin}/register?ref=${encodeURIComponent(referralCode)}`;
+
+            navigator.clipboard.writeText(link)
+              .then(() => alert("Referral link copied!"))
+              .catch(() => alert("Unable to copy referral link."));
+          }}
+          disabled={!referralCode}
+          style={{
+            marginTop: 18,
+            width: "100%",
+            padding: "14px",
+            background: "linear-gradient(145deg, #f5d979, #b88620)",
+            color: "#17130a",
+            border: "1px solid #ffe9a3",
+            borderRadius: 11,
+            fontWeight: 900,
+            fontSize: 12,
+            letterSpacing: 1,
+            cursor: "pointer",
+            boxShadow: "0 5px 0 #765315, 0 9px 18px rgba(0,0,0,0.4)",
+          }}
+        >
+          COPY REFERRAL LINK
+        </button>
+      </div>
     </div>
 
     {/* Referral statistics */}
     <div style={{
       display: "grid",
-      gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
-      gap: 14,
+      gridTemplateColumns: "repeat(auto-fit, minmax(135px, 1fr))",
+      gap: 12,
     }}>
-      <div style={{
-        background: "white",
-        padding: 18,
-        borderRadius: 14,
-      }}>
-        <p style={{ color: "#64748b", fontSize: 12 }}>
-          Total Referrals
-        </p>
-        <h2 style={{ color: "#1769e0", marginTop: 8 }}>
-          {referralsList.length}
-        </h2>
-      </div>
-
-      <div style={{
-        background: "white",
-        padding: 18,
-        borderRadius: 14,
-      }}>
-        <p style={{ color: "#64748b", fontSize: 12 }}>
-          Pending
-        </p>
-        <h2 style={{ color: "#d97706", marginTop: 8 }}>
-          {referralsList.filter(r => r.status === "pending").length}
-        </h2>
-      </div>
-
-      <div style={{
-        background: "white",
-        padding: 18,
-        borderRadius: 14,
-      }}>
-        <p style={{ color: "#64748b", fontSize: 12 }}>
-          Total Earned
-        </p>
-        <h2 style={{ color: "#16a34a", marginTop: 8 }}>
-          GH₵ {referralsList
-            .filter(r => r.status === "approved")
+      {[
+        {
+          label: "TOTAL REFERRALS",
+          value: referralsList.length,
+          color: "#f2d477",
+        },
+        {
+          label: "PENDING",
+          value: referralsList.filter(r => r.status === "pending").length,
+          color: "#e9a83e",
+        },
+        {
+          label: "TOTAL EARNED",
+          value: `GH₵ ${referralsList
+            .filter(r => r.status === "paid")
             .reduce((sum, r) => sum + Number(r.commission_amount || 0), 0)
-            .toFixed(2)}
-        </h2>
-      </div>
+            .toFixed(2)}`,
+          color: "#4ade80",
+        },
+      ].map((item, index) => (
+        <div key={index} style={{
+          background: "linear-gradient(145deg, #18251c, #0b100d)",
+          padding: 17,
+          borderRadius: 15,
+          border: "1px solid rgba(212,175,55,0.2)",
+          boxShadow: "0 7px 18px rgba(0,0,0,0.3)",
+        }}>
+          <p style={{
+            color: "#9ca99d",
+            fontSize: 10,
+            fontWeight: 800,
+            letterSpacing: 1,
+          }}>
+            {item.label}
+          </p>
+
+          <h2 style={{
+            color: item.color,
+            fontSize: 20,
+            fontWeight: 900,
+            marginTop: 10,
+            overflowWrap: "anywhere",
+          }}>
+            {item.value}
+          </h2>
+        </div>
+      ))}
     </div>
 
     {/* Referral history */}
     <div style={{
-      background: "white",
+      background: "linear-gradient(145deg, #17231a, #0a0f0b)",
       padding: 20,
-      borderRadius: 14,
+      borderRadius: 18,
+      border: "1px solid rgba(212,175,55,0.2)",
+      boxShadow: "0 10px 25px rgba(0,0,0,0.3)",
     }}>
       <h3 style={{
-        color: "#172554",
+        color: "#f2d477",
         fontSize: 18,
-        marginBottom: 16,
+        fontWeight: 900,
+        marginBottom: 17,
       }}>
         My Referrals
       </h3>
 
       {referralsList.length === 0 ? (
-        <p style={{ color: "#64748b", fontSize: 13 }}>
-          You haven't referred anyone yet. Share your referral link to get started!
-        </p>
+        <div style={{
+          padding: 25,
+          textAlign: "center",
+          background: "#101a13",
+          borderRadius: 13,
+          border: "1px dashed rgba(212,175,55,0.25)",
+        }}>
+          <p style={{ fontSize: 25 }}>🤝</p>
+          <p style={{
+            color: "#d4af37",
+            fontWeight: 800,
+            marginTop: 10,
+          }}>
+            No referrals yet
+          </p>
+          <p style={{
+            color: "#9ca99d",
+            fontSize: 12,
+            marginTop: 7,
+          }}>
+            Share your referral link and start earning commissions.
+          </p>
+        </div>
       ) : (
         <div style={{
           display: "grid",
@@ -1856,57 +1928,77 @@ async function submitDeposit() {
         }}>
           {referralsList.map((referral) => (
             <div key={referral.id} style={{
-              padding: 14,
-              border: "1px solid #e2e8f0",
-              borderRadius: 10,
+              padding: 16,
+              borderRadius: 13,
+              background: "linear-gradient(145deg, #1b2a20, #101812)",
+              border: "1px solid rgba(255,255,255,0.07)",
+              boxShadow: "0 5px 12px rgba(0,0,0,0.2)",
             }}>
               <div style={{
                 display: "flex",
                 justifyContent: "space-between",
+                alignItems: "center",
                 gap: 10,
                 flexWrap: "wrap",
               }}>
-                <strong style={{ color: "#172554", fontSize: 13 }}>
+                <strong style={{
+                  color: "#f1e5bd",
+                  fontSize: 13,
+                }}>
                   Referred Investor
                 </strong>
 
                 <span style={{
-                  fontSize: 11,
-                  fontWeight: 700,
-                  color: referral.status === "approved"
-                    ? "#16a34a"
-                    : referral.status === "pending"
-                    ? "#d97706"
-                    : "#dc2626",
+                  padding: "5px 10px",
+                  borderRadius: 20,
+                  fontSize: 10,
+                  fontWeight: 900,
+                  color: referral.status === "paid" ? "#4ade80" : "#fbbf24",
+                  background: referral.status === "paid"
+                    ? "rgba(34,197,94,0.12)"
+                    : "rgba(245,158,11,0.12)",
                 }}>
                   {referral.status.toUpperCase()}
                 </span>
               </div>
 
               <p style={{
-                color: "#64748b",
+                color: "#9ca99d",
                 fontSize: 12,
-                marginTop: 8,
+                marginTop: 12,
               }}>
                 Joined: {new Date(referral.created_at).toLocaleDateString()}
               </p>
 
-              <p style={{
-                color: "#475569",
-                fontSize: 13,
-                marginTop: 8,
+              <div style={{
+                display: "flex",
+                justifyContent: "space-between",
+                gap: 10,
+                marginTop: 12,
+                fontSize: 12,
               }}>
-                First investment: GH₵ {Number(referral.first_purchase_amount || 0).toFixed(2)}
-              </p>
+                <span style={{ color: "#9ca99d" }}>
+                  First investment
+                </span>
+                <strong style={{ color: "#f1e5bd" }}>
+                  GH₵ {Number(referral.first_investment_amount || 0).toFixed(2)}
+                </strong>
+              </div>
 
-              <p style={{
-                color: "#16a34a",
-                fontSize: 13,
-                fontWeight: 700,
-                marginTop: 5,
+              <div style={{
+                display: "flex",
+                justifyContent: "space-between",
+                gap: 10,
+                marginTop: 10,
+                fontSize: 12,
               }}>
-                Reward earned: GH₵ {Number(referral.commission_amount || 0).toFixed(2)}
-              </p>
+                <span style={{ color: "#9ca99d" }}>
+                  Commission earned
+                </span>
+                <strong style={{ color: "#4ade80" }}>
+                  GH₵ {Number(referral.commission_amount || 0).toFixed(2)}
+                </strong>
+              </div>
             </div>
           ))}
         </div>
@@ -1914,6 +2006,7 @@ async function submitDeposit() {
     </div>
 
   </section>
+
 ) : (
   <section style={{
     background: "white",
