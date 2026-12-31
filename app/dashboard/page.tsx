@@ -1400,333 +1400,496 @@ async function submitDeposit() {
   </>
 )}
 </section>
+ 
 ) : activeTab === "Wallet" ? (
   <section style={{
-    background: "white",
-    padding: 25,
-    borderRadius: 12,
-    border: "1px solid #e2e8f0",
+    display: "grid",
+    gap: 20,
   }}>
-    <h3 style={{ fontSize: 22, color: "#172554", marginBottom: 20 }}>
-      My Wallet
-    </h3>
 
+    {/* Wallet balance */}
     <div style={{
-      display: "grid",
-      gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-      gap: 18,
-    }}>
-         
-<div style={{
-  background: "#eff6ff",
-   padding: 16,
-   borderRadius: 14,
-   boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
-}}>
-  <p style={{ color: "#475569" }}>Purchase Balance</p>
-
-  <h2 style={{ color: "#1d4ed8", fontSize: 28, marginTop: 10 }}>
-    GH₵ {purchaseBalance.toFixed(2)}
-  </h2>
-
-  <p style={{ color: "#64748b", fontSize: 13, marginTop: 8 }}>
-    Used for purchasing investment packages.
-  </p>
-
-  <div style={{ marginTop: 20 }}>
-    <label style={{
-      display: "block",
-      color: "#1e3a8a",
-      fontWeight: 600,
-      marginBottom: 8,
-    }}>
-      Deposit Amount (GH₵)
-    </label>
-
-    <input
-      type="number"
-      min="1"
-      step="0.01"
-      value={depositAmount}
-      onChange={(e) => setDepositAmount(e.target.value)}
-      placeholder="Enter amount"
-      style={{
-        width: "100%",
-        padding: 13,
-        border: "1px solid #bfdbfe",
-        borderRadius: 8,
-        fontSize: 16,
-        boxSizing: "border-box",
-      }}
-    />
-  </div>
-
-  <button
-    onClick={submitDeposit}
-    disabled={depositLoading}
-    style={{
-      width: "100%",
-      marginTop: 15,
-      padding: "16px",
-      background: "#1d4ed8",
+      padding: 25,
+      borderRadius: 20,
+      background: "linear-gradient(145deg, #263c2b, #080d0a)",
+      border: "1px solid rgba(212,175,55,0.4)",
+      boxShadow: "0 12px 30px rgba(0,0,0,0.4)",
       color: "white",
-      border: "none",
-      borderRadius: 10,
-      fontSize: 17,
-      fontWeight: 800,
-      cursor: "pointer",
-    }}
-  >
-    {depositLoading ? "PLEASE WAIT..." : "＋ ADD MONEY"}
-  </button>
-
-  {depositMessage && (
-    <p style={{
-      marginTop: 12,
-      color: "#1e40af",
-      fontSize: 13,
     }}>
-      {depositMessage}
-    </p>
-  )}
-</div>
-       
-            <div style={{
-        background: "#f0fdf4",
-        padding: 16,
-        borderRadius: 14,
-        boxShadow: "0 2px 8px rgba(0,0,0,0.05)", 
+      <p style={{
+        color: "#d4af37",
+        fontSize: 11,
+        fontWeight: 900,
+        letterSpacing: 2,
       }}>
-        <p style={{ color: "#475569" }}>Withdrawable Balance</p>
-        <h2 style={{ color: "#15803d", fontSize: 26, marginTop: 10 }}>
-          GH₵ {withdrawableBalance.toFixed(2)}
-        </h2>
-        <p style={{ color: "#64748b", fontSize: 13, marginTop: 8 }}>
-          Available for withdrawals and purchases.
-        </p>
-      </div>
-    </div>
-
-    <div style={{
-      marginTop: 30,
-      padding: 16,
-      border: "1px solid #e2e8f0",
-      borderRadius: 14,
-    }}>
-      <h3 style={{ fontSize: 20, color: "#172554" }}>
-        Request a Withdrawal
-      </h3>
-
-      <p style={{ color: "#64748b", marginTop: 8 }}>
-        Minimum withdrawal: GH₵50. A 10% withdrawal fee applies.
+        XHARP WALLET
       </p>
 
-      <div style={{ marginTop: 20 }}>
-        <label>Withdrawal Amount (GH₵)</label>
-        <input
-          type="number"
-          min="50"
-          step="0.01"
-          value={withdrawalAmount}
-          onChange={(e) => setWithdrawalAmount(e.target.value)}
-          placeholder="Enter amount"
-          style={{
-            display: "block",
-            width: "100%",
-            padding: 13,
-            marginTop: 8,
-            border: "1px solid #cbd5e1",
-            borderRadius: 8,
-          }}
-        />
-      </div>
+      <p style={{
+        color: "#b9c6ba",
+        fontSize: 13,
+        marginTop: 20,
+      }}>
+        Available Wallet Balance
+      </p>
 
-       
-<div style={{ marginTop: 18 }}>
-  <label>Payment Method</label>
-  <select
-    value={paymentMethod}
-    onChange={(e) => setPaymentMethod(e.target.value)}
-    style={{
-      display: "block",
-      width: "100%",
-      padding: 13,
-      marginTop: 8,
-      borderRadius: 10,
-    }}
-  >
-    <option value="Mobile Money">Mobile Money</option>
-    <option value="Bank">Bank Transfer</option>
-  </select>
-</div>
+      <h2 style={{
+        color: "#f2d477",
+        fontSize: 34,
+        fontWeight: 900,
+        marginTop: 8,
+      }}>
+        GH₵ {purchaseBalance.toFixed(2)}
+      </h2>
 
-{paymentMethod === "Mobile Money" ? (
-  <>
-    <div style={{ marginTop: 18 }}>
-      <label>Mobile Network</label>
-      <select
-        value={mobileNetwork}
-        onChange={(e) => setMobileNetwork(e.target.value)}
-        style={{ display: "block", width: "100%", padding: 13, marginTop: 8 }}
-      >
-        <option value="MTN">MTN</option>
-        <option value="Telecel">Telecel</option>
-        <option value="AT">AT</option>
-      </select>
+      <p style={{
+        color: "#a7b5a9",
+        fontSize: 12,
+        marginTop: 12,
+      }}>
+        Your available funds for investments and eligible withdrawals.
+      </p>
     </div>
 
-    <div style={{ marginTop: 18 }}>
-      <label>Mobile Money Number</label>
+    {/* Deposit card */}
+    <div style={{
+      padding: 22,
+      borderRadius: 18,
+      background: "linear-gradient(145deg, #17251b, #0b100d)",
+      border: "1px solid rgba(212,175,55,0.25)",
+      boxShadow: "0 8px 22px rgba(0,0,0,0.3)",
+    }}>
+      <h3 style={{
+        color: "#f2d477",
+        fontSize: 19,
+        fontWeight: 900,
+      }}>
+        ＋ Add Money
+      </h3>
+
+      <p style={{
+        color: "#aab7ac",
+        fontSize: 12,
+        marginTop: 8,
+        lineHeight: 1.6,
+      }}>
+        Enter the amount you have paid and submit your payment details for admin verification.
+      </p>
+
+      <label style={{
+        display: "block",
+        color: "#d7dfd7",
+        fontSize: 12,
+        fontWeight: 700,
+        marginTop: 20,
+        marginBottom: 8,
+      }}>
+        Deposit Amount (GH₵)
+      </label>
+
       <input
-        value={paymentDetails}
-        onChange={(e) => setPaymentDetails(e.target.value)}
-        placeholder="024XXXXXXX"
-        style={{ display: "block", width: "100%", padding: 13, marginTop: 8 }}
+        type="number"
+        min="1"
+        step="0.01"
+        value={depositAmount}
+        onChange={(e) => setDepositAmount(e.target.value)}
+        placeholder="Enter amount"
+        style={{
+          width: "100%",
+          padding: 14,
+          boxSizing: "border-box",
+          background: "#101a13",
+          color: "white",
+          border: "1px solid #536b56",
+          borderRadius: 10,
+          fontSize: 15,
+          outline: "none",
+        }}
       />
-    </div>
-  </>
-) : (
-  <>
-    <div style={{ marginTop: 18 }}>
-      <label>Bank Name</label>
-      <input
-        value={bankName}
-        onChange={(e) => setBankName(e.target.value)}
-        placeholder="Enter bank name"
-        style={{ display: "block", width: "100%", padding: 13, marginTop: 8 }}
-      />
-    </div>
 
-    <div style={{ marginTop: 18 }}>
-      <label>Account Number</label>
-      <input
-        value={accountNumber}
-        onChange={(e) => setAccountNumber(e.target.value)}
-        placeholder="Enter account number"
-        style={{ display: "block", width: "100%", padding: 13, marginTop: 8 }}
-      />
-    </div>
-  </>
-)}
-
-<div style={{ marginTop: 18 }}>
-  <label>Account Name</label>
-  <input
-    value={accountName}
-    onChange={(e) => setAccountName(e.target.value)}
-    placeholder="Enter account holder's name"
-    style={{ display: "block", width: "100%", padding: 13, marginTop: 8 }}
-  />
-</div>
-
-      {Number(withdrawalAmount) >= 50 && (
-        <div style={{
-          background: "#f8fafc",
+      <button
+        onClick={submitDeposit}
+        disabled={depositLoading}
+        style={{
+          width: "100%",
+          marginTop: 16,
           padding: 15,
-          borderRadius: 8,
-          marginTop: 18,
+          background: "linear-gradient(145deg, #f5d979, #b88620)",
+          color: "#17130a",
+          border: "1px solid #ffe9a3",
+          borderRadius: 11,
+          fontSize: 13,
+          fontWeight: 900,
+          letterSpacing: 1,
+          cursor: depositLoading ? "not-allowed" : "pointer",
+          boxShadow: "0 5px 0 #765315, 0 8px 15px rgba(0,0,0,0.3)",
+        }}
+      >
+        {depositLoading ? "PLEASE WAIT..." : "SUBMIT DEPOSIT"}
+      </button>
+
+      {depositMessage && (
+        <p style={{
+          marginTop: 13,
+          color: "#f2d477",
+          fontSize: 13,
         }}>
-          <p>Withdrawal amount: GH₵{Number(withdrawalAmount).toFixed(2)}</p>
-          <p>10% fee: GH₵{(Number(withdrawalAmount) * 0.1).toFixed(2)}</p>
-          <p style={{ fontWeight: 700, marginTop: 8 }}>
-            You will receive: GH₵{(Number(withdrawalAmount) * 0.9).toFixed(2)}
-          </p>
-        </div>
+          {depositMessage}
+        </p>
       )}
+    </div>
+
+    {/* Withdrawal card */}
+    <div style={{
+      padding: 22,
+      borderRadius: 18,
+      background: "linear-gradient(145deg, #17251b, #0b100d)",
+      border: "1px solid rgba(212,175,55,0.25)",
+      boxShadow: "0 8px 22px rgba(0,0,0,0.3)",
+    }}>
+      <h3 style={{
+        color: "#f2d477",
+        fontSize: 19,
+        fontWeight: 900,
+      }}>
+        Withdraw Funds
+      </h3>
+
+      <p style={{
+        color: "#aab7ac",
+        fontSize: 12,
+        marginTop: 8,
+        lineHeight: 1.6,
+      }}>
+        Minimum withdrawal: GH₵50. The applicable withdrawal fee is calculated using the current platform settings.
+      </p>
+
+      <label style={{
+        display: "block",
+        color: "#d7dfd7",
+        fontSize: 12,
+        fontWeight: 700,
+        marginTop: 20,
+        marginBottom: 8,
+      }}>
+        Withdrawal Amount (GH₵)
+      </label>
+
+      <input
+        type="number"
+        min="50"
+        step="0.01"
+        value={withdrawalAmount}
+        onChange={(e) => setWithdrawalAmount(e.target.value)}
+        placeholder="Minimum GH₵50"
+        style={{
+          display: "block",
+          width: "100%",
+          padding: 14,
+          boxSizing: "border-box",
+          background: "#101a13",
+          color: "white",
+          border: "1px solid #536b56",
+          borderRadius: 10,
+          fontSize: 15,
+        }}
+      />
+
+      <label style={{
+        display: "block",
+        color: "#d7dfd7",
+        fontSize: 12,
+        fontWeight: 700,
+        marginTop: 18,
+        marginBottom: 8,
+      }}>
+        Payment Method
+      </label>
+
+      <select
+        value={paymentMethod}
+        onChange={(e) => setPaymentMethod(e.target.value)}
+        style={{
+          display: "block",
+          width: "100%",
+          padding: 14,
+          background: "#101a13",
+          color: "white",
+          border: "1px solid #536b56",
+          borderRadius: 10,
+        }}
+      >
+        <option value="Mobile Money">Mobile Money</option>
+        <option value="Bank">Bank Transfer</option>
+      </select>
+
+      {paymentMethod === "Mobile Money" ? (
+        <>
+          <label style={{
+            display: "block",
+            color: "#d7dfd7",
+            fontSize: 12,
+            fontWeight: 700,
+            marginTop: 18,
+            marginBottom: 8,
+          }}>
+            Mobile Network
+          </label>
+
+          <select
+            value={mobileNetwork}
+            onChange={(e) => setMobileNetwork(e.target.value)}
+            style={{
+              display: "block",
+              width: "100%",
+              padding: 14,
+              background: "#101a13",
+              color: "white",
+              border: "1px solid #536b56",
+              borderRadius: 10,
+            }}
+          >
+            <option value="MTN">MTN</option>
+            <option value="Telecel">Telecel</option>
+            <option value="AT">AT</option>
+          </select>
+
+          <label style={{
+            display: "block",
+            color: "#d7dfd7",
+            fontSize: 12,
+            fontWeight: 700,
+            marginTop: 18,
+            marginBottom: 8,
+          }}>
+            Mobile Money Number
+          </label>
+
+          <input
+            value={paymentDetails}
+            onChange={(e) => setPaymentDetails(e.target.value)}
+            placeholder="024XXXXXXX"
+            style={{
+              display: "block",
+              width: "100%",
+              padding: 14,
+              boxSizing: "border-box",
+              background: "#101a13",
+              color: "white",
+              border: "1px solid #536b56",
+              borderRadius: 10,
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <label style={{
+            display: "block",
+            color: "#d7dfd7",
+            fontSize: 12,
+            fontWeight: 700,
+            marginTop: 18,
+            marginBottom: 8,
+          }}>
+            Bank Name
+          </label>
+
+          <input
+            value={bankName}
+            onChange={(e) => setBankName(e.target.value)}
+            placeholder="Enter bank name"
+            style={{
+              display: "block",
+              width: "100%",
+              padding: 14,
+              boxSizing: "border-box",
+              background: "#101a13",
+              color: "white",
+              border: "1px solid #536b56",
+              borderRadius: 10,
+            }}
+          />
+
+          <label style={{
+            display: "block",
+            color: "#d7dfd7",
+            fontSize: 12,
+            fontWeight: 700,
+            marginTop: 18,
+            marginBottom: 8,
+          }}>
+            Account Number
+          </label>
+
+          <input
+            value={accountNumber}
+            onChange={(e) => setAccountNumber(e.target.value)}
+            placeholder="Enter account number"
+            style={{
+              display: "block",
+              width: "100%",
+              padding: 14,
+              boxSizing: "border-box",
+              background: "#101a13",
+              color: "white",
+              border: "1px solid #536b56",
+              borderRadius: 10,
+            }}
+          />
+        </>
+      )}
+
+      <label style={{
+        display: "block",
+        color: "#d7dfd7",
+        fontSize: 12,
+        fontWeight: 700,
+        marginTop: 18,
+        marginBottom: 8,
+      }}>
+        Account Name
+      </label>
+
+      <input
+        value={accountName}
+        onChange={(e) => setAccountName(e.target.value)}
+        placeholder="Enter account holder's name"
+        style={{
+          display: "block",
+          width: "100%",
+          padding: 14,
+          boxSizing: "border-box",
+          background: "#101a13",
+          color: "white",
+          border: "1px solid #536b56",
+          borderRadius: 10,
+        }}
+      />
 
       <button
         onClick={submitWithdrawal}
         disabled={withdrawalLoading}
         style={{
           width: "100%",
-          padding: 14,
-          marginTop: 20,
-          background: "#1d4ed8",
-          color: "white",
-          border: "none",
-          borderRadius: 8,
-          fontWeight: 700,
+          padding: 15,
+          marginTop: 22,
+          background: "linear-gradient(145deg, #f5d979, #b88620)",
+          color: "#17130a",
+          border: "1px solid #ffe9a3",
+          borderRadius: 11,
+          fontWeight: 900,
+          fontSize: 13,
+          letterSpacing: 1,
           cursor: withdrawalLoading ? "not-allowed" : "pointer",
+          boxShadow: "0 5px 0 #765315, 0 8px 15px rgba(0,0,0,0.3)",
         }}
       >
-        {withdrawalLoading ? "Submitting..." : "Submit Withdrawal Request"}
+        {withdrawalLoading ? "SUBMITTING..." : "SUBMIT WITHDRAWAL"}
       </button>
 
       {withdrawalMessage && (
         <p style={{
-          marginTop: 15,
-          color: "#334155",
+          marginTop: 14,
+          color: "#f2d477",
+          fontSize: 13,
           fontWeight: 600,
         }}>
           {withdrawalMessage}
         </p>
       )}
     </div>
-   <div style={{
-  marginTop: 22,
-  padding: 14,
-  border: "1px solid #e2e8f0",
-  borderRadius: 14,
-  background: "white",
-}}>
-  <h3 style={{
-    fontSize: 17,
-    color: "#172554",
-    marginBottom: 12,
-  }}>
-    Withdrawal History
-  </h3>
 
-  {withdrawalHistory.length === 0 ? (
-    <p style={{ color: "#64748b", fontSize: 13 }}>
-      You have not made any withdrawal requests yet.
-    </p>
-  ) : (
-    <div style={{ overflowX: "auto" }}>
-      <table style={{
-        width: "100%",
-        borderCollapse: "collapse",
-        minWidth: 600,
+    {/* Withdrawal history */}
+    <div style={{
+      padding: 20,
+      borderRadius: 18,
+      background: "linear-gradient(145deg, #17231a, #0a0f0b)",
+      border: "1px solid rgba(212,175,55,0.2)",
+      boxShadow: "0 8px 22px rgba(0,0,0,0.3)",
+    }}>
+      <h3 style={{
+        color: "#f2d477",
+        fontSize: 18,
+        fontWeight: 900,
+        marginBottom: 16,
       }}>
-        <thead>
-          <tr style={{ textAlign: "left", color: "#64748b" }}>
-            <th style={{ padding: 12 }}>Date</th>
-            <th style={{ padding: 12 }}>Amount</th>
-            <th style={{ padding: 12 }}>Fee</th>
-            <th style={{ padding: 12 }}>You Receive</th>
-            <th style={{ padding: 12 }}>Method</th>
-            <th style={{ padding: 12 }}>Status</th>
-          </tr>
-        </thead>
+        Withdrawal History
+      </h3>
 
-        <tbody>
+      {withdrawalHistory.length === 0 ? (
+        <p style={{ color: "#aab7ac", fontSize: 13 }}>
+          You have not made any withdrawal requests yet.
+        </p>
+      ) : (
+        <div style={{
+          display: "grid",
+          gap: 12,
+        }}>
           {withdrawalHistory.map((item) => (
-            <tr key={item.id}>
-              <td style={{ padding: 12, borderTop: "1px solid #e2e8f0" }}>
+            <div key={item.id} style={{
+              padding: 15,
+              borderRadius: 12,
+              background: "#101a13",
+              border: "1px solid rgba(255,255,255,0.07)",
+            }}>
+              <div style={{
+                display: "flex",
+                justifyContent: "space-between",
+                gap: 10,
+                flexWrap: "wrap",
+              }}>
+                <strong style={{
+                  color: "#f1e5bd",
+                  fontSize: 13,
+                }}>
+                  GH₵{Number(item.requested_amount).toFixed(2)}
+                </strong>
+
+                <span style={{
+                  color: item.status === "paid"
+                    ? "#4ade80"
+                    : item.status === "rejected"
+                    ? "#f87171"
+                    : "#fbbf24",
+                  fontSize: 11,
+                  fontWeight: 900,
+                }}>
+                  {item.status.toUpperCase()}
+                </span>
+              </div>
+
+              <p style={{
+                color: "#9ca99d",
+                fontSize: 11,
+                marginTop: 9,
+              }}>
                 {new Date(item.created_at).toLocaleDateString()}
-              </td>
-              <td style={{ padding: 12, borderTop: "1px solid #e2e8f0" }}>
-                GH₵{Number(item.requested_amount).toFixed(2)}
-              </td>
-              <td style={{ padding: 12, borderTop: "1px solid #e2e8f0" }}>
-                GH₵{Number(item.fee_amount).toFixed(2)}
-              </td>
-              <td style={{ padding: 12, borderTop: "1px solid #e2e8f0" }}>
-                GH₵{Number(item.net_amount).toFixed(2)}
-              </td>
-              <td style={{ padding: 12, borderTop: "1px solid #e2e8f0" }}>
-                {item.payment_method}
-              </td>
-              <td style={{ padding: 12, borderTop: "1px solid #e2e8f0" }}>
-                {item.status.toUpperCase()}
-              </td>
-            </tr>
+              </p>
+
+              <div style={{
+                display: "grid",
+                gap: 7,
+                marginTop: 12,
+                fontSize: 12,
+              }}>
+                <p style={{ color: "#b8c4b9" }}>
+                  Fee: GH₵{Number(item.fee_amount).toFixed(2)}
+                </p>
+
+                <p style={{ color: "#4ade80" }}>
+                  You receive: GH₵{Number(item.net_amount).toFixed(2)}
+                </p>
+
+                <p style={{ color: "#b8c4b9" }}>
+                  Method: {item.payment_method}
+                </p>
+              </div>
+            </div>
           ))}
-        </tbody>
-      </table>
+        </div>
+      )}
     </div>
-  )}
-</div>
+
   </section>
  
 ) : activeTab === "Referrals" ? (
