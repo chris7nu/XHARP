@@ -49,12 +49,11 @@ export default function PushNotificationSetup() {
         throw new Error("Please log in again.");
       }
 
-      const { data: adminRecord, error: adminError } = await supabase
-        xharp_admins
-        .select("role")
-        .eq("user_id", user.id)
-        .maybeSingle();
-
+       const { data: adminRecord, error: adminError } = await supabase
+  .from("xharp_admins")
+  .select("role")
+  .eq("user_id", user.id)
+  .maybeSingle();
       if (adminError || adminRecord?.role !== "admin") {
         throw new Error("Only administrators can enable notifications.");
       }
