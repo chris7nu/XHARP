@@ -50,7 +50,7 @@ export default function PushNotificationSetup() {
       }
 
       const { data: adminRecord, error: adminError } = await supabase
-        .from("admin_users")
+        xharp_admins
         .select("role")
         .eq("user_id", user.id)
         .maybeSingle();
