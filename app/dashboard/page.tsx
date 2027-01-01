@@ -116,7 +116,7 @@ async function purchasePackage(packageId: string) {
 
     if (wallet) {
       setPurchaseBalance(Number(wallet.balance || 0));
-      setWithdrawableBalance(0);
+       setWithdrawableBalance(Number(wallet?.balance || 0));
     }
 
     const { data: investments, error: investmentsError } =
@@ -261,6 +261,7 @@ if (walletError) {
     return;
   }
 
+  console.log("Wallet balance for withdrawal:", withdrawableBalance);
   if (amount > withdrawableBalance) {
     setWithdrawalMessage("Insufficient withdrawable balance.");
     return;
