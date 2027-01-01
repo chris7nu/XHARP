@@ -180,7 +180,7 @@ if (walletError) {
   console.error("Wallet loading error:", walletError.message);
 } else if (wallet) {
   setPurchaseBalance(Number(wallet.balance || 0));
-  setWithdrawableBalance(0);
+  setWithdrawableBalance(Number(wallet.balance || 0));
 }
 
     const { data: withdrawals, error: withdrawalsError } = await supabase
@@ -273,22 +273,25 @@ if (walletError) {
 
   setWithdrawalLoading(true);
 
-  const { data, error } = await supabase.rpc(
-    "submit_XHARP_withdrawal",
-    {
-      p_requested_amount: amount,
-      p_payment_method: paymentMethod,
-      p_payment_details: paymentDetails.trim(),
-    }
-  );
-
-  setWithdrawalLoading(false);
-
-  if (error) {
-    setWithdrawalMessage(error.message);
-    return;
+   const { data, error } = await supabase.rpc(
+  "submit_xharp_withdrawal",
+  {
+    p_amount: amount,
+    p_payment_method: paymentMethod,
+    p_payment_details: {
+      account_name: paymentDetails.trim(),
+      phone_number: paymentDetails.trim(),
+      network: "MTN",
+    },
   }
+);
 
+setWithdrawalLoading(false);
+
+if (error) {
+  setWithdrawalMessage(error.message);
+  return;
+}
   try {
   const notificationResponse = await fetch(
     "/api/admin/notify-new-withdrawal",
